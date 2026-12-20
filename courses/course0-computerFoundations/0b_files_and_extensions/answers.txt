@@ -3,13 +3,13 @@
 # Multiple choice: write just the letter, like  q1: b
 
 # q1. How many FILES are in the sample_downloads folder?
-q1: FILLMEIN
+q1: 6
 
 # q2. What is the real extension of invoice.pdf.exe?
-q2: FILLMEIN
+q2: exe
 
 # q3. To Windows, is invoice.pdf.exe a document or a program?
-q3: FILLMEIN
+q3: program
 
 # q4. Which file in sample_downloads has no extension at all?
 q4: FILLMEIN
