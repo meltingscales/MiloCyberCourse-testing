@@ -4,6 +4,14 @@
 
 **Time:** 25–40 min · **Before you start:** [1a: meet the terminal](../1a_meet_the_terminal/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 1a: in <code>py hello.py --shout</code>, which word is the command and which are arguments?
+   <details><summary>Answer</summary><code>py</code> is the command; <code>hello.py</code> and <code>--shout</code> are arguments.</details>
+2. From 0b: what's the difference between a file and a folder?
+   <details><summary>Answer</summary>A file holds data; a folder holds files and other folders.</details>
+
 ## You will be able to
 - find out which folder the shell is in
 - list what's in a folder
@@ -55,7 +63,7 @@ There's a small maze of folders in this lesson: `1b_look_around\maze`. Somewhere
 2. Use only `ls`, `cd <folder>`, `cd ..` and `cat <file>` to find `treasure.txt` and read it. Other notes in the maze give clues.
    No clicking in the file explorer: the point is to practise moving around by typing.
 3. Open [`answers.txt`](answers.txt), answer every question, and save.
-4. Go back to the main course folder (`cd ..` a few times, checking with `pwd`), then check: `py -m pytest -k test_1b`
+4. Go back to the main course folder (`cd ..` a few times, checking with `pwd`), then check: `py check.py 1b`
 
 ## Common mistakes
 | You see | It means | Fix |

@@ -4,6 +4,14 @@
 
 **Time:** 20–35 min · **Before you start:** [1b: looking around](../1b_look_around/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 1b: which command tells you which folder the shell is in?
+   <details><summary>Answer</summary><code>pwd</code></details>
+2. From 0e: where does Windows keep each user's own files?
+   <details><summary>Answer</summary>In <code>C:\Users\&lt;name&gt;</code>. This lesson calls it the home folder.</details>
+
 ## You will be able to
 - write the absolute path of a file
 - write a relative path from one folder to another, using `..`
@@ -59,7 +67,7 @@ cd C:\Users\milo\Documents  # absolute: works from anywhere
 
 ## Your turn
 
-Open [`answers.txt`](answers.txt). The questions use the folder diagram above. Answer, save, then check: `py -m pytest -k test_1c`
+Open [`answers.txt`](answers.txt). The questions use the folder diagram above. Answer, save, then check: `py check.py 1c`
 
 ## Common mistakes
 | Mistake | Fix |

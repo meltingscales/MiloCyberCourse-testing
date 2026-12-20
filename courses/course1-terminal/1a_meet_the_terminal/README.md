@@ -4,6 +4,14 @@
 
 **Time:** 20–30 min · **Before you start:** [course0](../../course0-computerFoundations/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 0f: which way do you read a long error message?
+   <details><summary>Answer</summary>From the bottom up: the last line says <em>what</em> went wrong, the lines above say <em>where</em>.</details>
+2. From 0d: when you open a terminal window, what does the operating system start?
+   <details><summary>Answer</summary>A process: a running copy of the shell program, with its own PID.</details>
+
 ## You will be able to
 - open a terminal and read its prompt
 - run a command, and tell the command from its arguments
@@ -67,7 +75,7 @@ Press **↑** a few times to see them again. Lines starting with `#` are comment
 Open [`answers.txt`](answers.txt), answer every question (try each command yourself first), save, then check:
 
 ```powershell
-py -m pytest -k test_1a
+py check.py 1a
 ```
 
 ## Common mistakes

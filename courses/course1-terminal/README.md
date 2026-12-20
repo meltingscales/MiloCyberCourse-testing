@@ -11,7 +11,7 @@ This course uses **PowerShell** (Windows), and its commands mostly work in Linux
 
 Lessons that have you make, move or copy things do it inside their own folder. Nothing outside it is touched, and if you
 make a mess, GitHub Desktop's **Discard changes** puts the folder back. Check a lesson from the main course folder with
-`py -m pytest -k test_1a` (change `1a` to the lesson).
+`py check.py 1a` (change `1a` to the lesson).
 
 | # | Lesson | You'll learn | Time |
 |---|--------|--------------|------|
@@ -24,3 +24,11 @@ make a mess, GitHub Desktop's **Discard changes** puts the folder back. Check a 
 | 1g | [Different shells](1g_shells/README.md) | PowerShell, cmd, Git Bash, WSL, Linux side by side | 15–25 min |
 
 **Next course:** course2: networks (🚧 being written; see the [course list](../README.md)).
+**Open now:** [trackF: PowerShell for Windows](../trackF-powershell/README.md), an optional track that turns these commands into useful scripts.
+
+## Connects to
+
+* **[trackF](../trackF-powershell/README.md)** (open now): turn the commands you type into PowerShell scripts that do real IT jobs.
+* **course4** (🚧) runs programs from VS Code's terminal, where 1e's "the current folder matters" comes back.
+* **course8** (🚧) does the same things on Linux; 1g's comparison is the bridge.
+* The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

@@ -4,6 +4,14 @@
 
 **Time:** 20–30 min · **Before you start:** [0a: operating systems](../0a_operating_system/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 0c: you downloaded <code>setup.exe</code>. Is the program installed yet?
+   <details><summary>Answer</summary>No. Downloading only copied the installer onto your computer. Running it is what installs (and that's the risky moment).</details>
+2. From 0b: why is it dangerous that Windows hides extensions?
+   <details><summary>Answer</summary><code>invoice.pdf.exe</code> shows up as <code>invoice.pdf</code>, so a program can pass for a document.</details>
+
 ## You will be able to
 - explain the difference between a program and a process
 - read a list of running processes and find the one using the most memory
@@ -50,7 +58,7 @@ Read it as: a process of the program `explorer.exe`, with PID 4120, is using abo
 1. Open Task Manager (**Ctrl+Shift+Esc**) and look around the **Processes** and **Details** tabs. (Not graded; just explore.)
 2. Open [`tasklist.txt`](tasklist.txt) in this folder: a saved process list from a practice PC.
 3. Open [`answers.txt`](answers.txt), answer every question using `tasklist.txt`, and save.
-4. Check: `py -m pytest -k test_0d`
+4. Check: `py check.py 0d`
 
 ## Common mistakes
 | Mistake | Fix |

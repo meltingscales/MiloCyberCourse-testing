@@ -23,7 +23,20 @@ hints and `FILLMEIN`. The learner is encouraged to use the `git` CLI eventually,
 * `courses/README.md`: the full course and item list (✅ ready / 🚧 planned). Each course README starts with a breadcrumb.
 * `courses/course0-computerFoundations/GLOSSARY.md`: plain-language definitions, one `###` heading per term so pages can
   link to `GLOSSARY.md#term`. Link a jargon word to it the first time a page uses it, and add every new lesson's "New words".
-* Write for the roadmap's learner profile: everyday computer user, no programming/terminal/Git background. Windows-first commands (`py -m pytest`).
+* Write for the roadmap's learner profile: everyday computer user, no programming/terminal/Git background. Windows-first commands (`py check.py 0a`).
+
+## Spaced recall and linking concepts (every lesson, every course)
+Ideas stick when they come back at growing intervals, in new situations. So:
+* **Every lesson** (except the first on a path) opens with a **"## Remember?"** section: 2–3 questions with the answer in a
+  `<details>` block, drawn from the previous lesson or two, one lesson 3–6 back, and one from an earlier course. Ask for the idea
+  in a sentence, not trivia. List those lesson ids in the item's `recalls` in `curriculum.toml`.
+  `scripts/check_curriculum.py` fails when an item with `minutes` has no `recalls`, when a recalled id doesn't come earlier
+  (through `requires`), or when the lesson's README lacks the section.
+* **`docs/CONCEPT-MAP.md`** lists the big ideas, where each is first taught and where it comes back, across all courses
+  (core, parked, tracks, and planned ones). Read it before writing a lesson; add the lesson to the rows it touches.
+* When a lesson *uses* an earlier idea in a new way, say so in "The idea" ("this is 0b again: ..."): it's the strongest recall.
+* Every course README ends with **"## Connects to"**: where its ideas come back elsewhere. Keep it in step with the concept map.
+* When you change or add a course, go over the concept map and the other courses' "Connects to" for new links both ways.
 
 ## Curriculum revamp in progress (read first)
 The course is being rebuilt into a beginner path, based on the learner's feedback (`docs/Milo_Cyber_Course_Curriculum_Feedback.md`, extracted from the `.docx`).
@@ -39,6 +52,11 @@ Tick its checkboxes and add to its decision log as work lands.
   and the solutions root (`MILO_SOLUTIONS`, else `./.solutions`, else `../MiloCyberCourse-solutions`).
 * Tests compare the learner's results with the reference solution's results on the same inputs
   (results over implementation). Use `both(rel)`, `run_py`, `compile_c`, `run_bin`, `check_quiz`.
+* trackF-powershell grades `.ps1` scripts with `run_ps` (helpers.py: Windows PowerShell 5.1 on Windows, `pwsh` elsewhere, as CI
+  does) and `ps_error` (the first error, with its line). Each test runs the learner's and the reference script in separate temp
+  folders on the same practice files, from `grader/trackf_data.py` (seed 0 = the shipped files, which the solutions repo's
+  `tools/gen_trackF.py` writes into both repos; other seeds = variants), and compares stdout and files. Any stderr fails.
+  Scripts must work in both PowerShell 5.1 and 7: `Export-Csv -NoTypeInformation`, explicit sorting, ASCII data.
 * Before the learner knows Python (course0, course1), lessons use plain-text `answers.txt` files (`key: value` lines, questions as
   `#` comments) graded by `check_answers(rel)`. The reference may list alternatives as `a | b` and add `#hint key: text` lines, which
   the failure message shows. `read_text_any` reads UTF-16 too (Windows PowerShell 5's `>`). These files are generated into both repos
@@ -46,6 +64,13 @@ Tick its checkboxes and add to its decision log as work lands.
   comment of a file the grader checks: `has_fillmein` would report a finished-but-wrong lesson as TODO instead of FAIL.
 * `grader/progress.py` prints the "YOUR PROGRESS" map after a full run (only when every curriculum.toml item was graded) and
   prefixes a FAIL with "tip: do X first" when its `requires` aren't done. It reads `curriculum.toml` next to the grader.
+* `check.py` (repo root) is how learners run the grader: `py check.py 0a` = `pytest --item=0a` (exact item ID, or a course
+  like `course0`/`trackA`; write `--item=` with `=`, since with a space pytest takes the value for a path before conftest loads).
+  Lesson docs say `py check.py 0a`, not `-k`, which matches substrings.
+* `conftest.py` labels a failure's Details as `SETUP:` (a package in requirements.txt is missing, or no solutions repo) or
+  `SYNTAX:` (one of the item's .py `files` doesn't compile; also gcc's "does not compile"), before the TODO/FAIL decision.
+* `run_py` deletes any file a reference program creates in the solutions checkout, and the whole-tree check only looks at files
+  the solutions repo tracks in git, so local runs don't leave junk or report it as missing.
 * `scripts/check_setup.py` is the learner's setup check (stdlib only): one line per tool with what it's for and the next step.
 * A folder containing `BUILD-HERE.md` is one the learner builds themselves (e.g. 1d). The whole-tree check in `conftest.py` skips it,
   because the reference holds the finished result that a fresh skeleton can't have yet.
@@ -54,8 +79,12 @@ Tick its checkboxes and add to its decision log as work lands.
   TODO and turned into a skip, so learners' CI stays green while they work. `MILO_STRICT=1` disables that.
 * CI: `.github/workflows/autograder.yml` checks the solutions out into `.solutions/` and runs under `xvfb-run` (tkinter) with gcc.
   The solutions repo's own CI runs this grader against itself in strict mode, which proves every test is passable.
-* CI installs tools with `scripts/bootstrap-linux.sh --headless`, the same script learners run (the solutions CI runs it in full).
-  `scripts/bootstrap-windows.ps1` is the Windows equivalent (winget). Keep the two in sync.
+* CI installs tools with `scripts/bootstrap-linux.sh --headless --track all`, the same script learners run (the solutions CI runs it
+  with `--track all` only). By default both bootstrap scripts install the core path only; `--track architecture|c|all`
+  (`-Track` on Windows) adds Java/Logisim/LC3Tools or gcc/gdb (WSL on Windows).
+  `scripts/bootstrap-windows.ps1` is the Windows equivalent (winget). Keep the two in sync. Both skip anything already
+  installed (checked by command, Java 21+ version, Apps & features entry, or a `.version` stamp next to a download in `~/.milo`),
+  so re-running is cheap; `--reinstall` / `-Reinstall` forces everything.
 * trackA-architecture (old course2): `grader/lc3.py` is an LC-3 assembler + simulator (also a learner CLI). `grader/logisim.py` runs
   Logisim-evolution headless (`--tty table`; jar from `$LOGISIM_JAR` or `~/.milo/logisim-evolution.jar`) and compares
   truth tables by pin label. trackA `.circ` skeletons + references are generated by the solutions repo's `tools/gen_circuits.py`.

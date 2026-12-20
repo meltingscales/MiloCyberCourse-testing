@@ -4,6 +4,14 @@
 
 **Time:** 20–30 min · **Before you start:** [0a: operating systems](../0a_operating_system/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 0a: what's the difference between a program and a file?
+   <details><summary>Answer</summary>A program can be <em>run</em>: it does things. A file holds things: a document, a photo, a song. (A program is stored in a file too.)</details>
+2. From 0a: why does a program have to ask the operating system before it uses the disk or the camera?
+   <details><summary>Answer</summary>The operating system shares the computer between all programs and decides what each one may do.</details>
+
 ## You will be able to
 - turn on file extensions in File Explorer
 - tell what kind of file something is from its extension
@@ -47,7 +55,7 @@ With extensions *shown*, it really holds `photo.jpg`, `notes.txt` and `invoice.p
    (Or open it in VS Code's file explorer.) These are harmless practice files: they only contain a line of text.
    **Don't double-click `invoice.pdf.exe`**: it wouldn't do anything, but not double-clicking things like that is the habit to build.
 2. Open [`answers.txt`](answers.txt), answer every question, and save.
-3. Check: `py -m pytest -k test_0b`
+3. Check: `py check.py 0b`
 
 ## Common mistakes
 | Mistake | Fix |

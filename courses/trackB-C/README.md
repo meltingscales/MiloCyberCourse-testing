@@ -39,7 +39,7 @@ running inside Windows. You'll type Linux commands into it. Course8 teaches Linu
    This is the same folder GitHub Desktop and VS Code use, so you keep one copy of your work.
 4. **Install the Linux tools** (gcc, the debugger, and the grader). It asks for the Linux password from step 2:
    ```bash
-   bash scripts/bootstrap-linux.sh --headless
+   bash scripts/bootstrap-linux.sh --track c
    ```
 5. **Check it worked:**
    ```bash
@@ -78,3 +78,9 @@ Where to learn:
 
 > 3e is about *understanding* vulnerabilities so you can find and fix them. Only attack programs
 > you own or have written permission to test.
+
+## Connects to
+
+* 3b (`malloc`) and 3e (buffer overflow) explain how the dynamic array in [trackC](../trackC-dataStructures/) works underneath, and what goes wrong.
+* 3e's command injection runs with the program's rights: course0's [0e (least privilege)](../course0-computerFoundations/0e_users_and_admin/README.md) explains why that matters.
+* The [concept map](../../docs/CONCEPT-MAP.md) shows every link between courses.

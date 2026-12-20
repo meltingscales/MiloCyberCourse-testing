@@ -4,6 +4,14 @@
 
 **Time:** 20–30 min · **Before you start:** [1e: running programs](../1e_run_programs/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 1e: a program opens <code>clue.txt</code> by its plain name. Where does it look?
+   <details><summary>Answer</summary>In the shell's current folder, not the program's own folder.</details>
+2. From 1c: what do <code>.</code> and <code>..</code> mean in a path?
+   <details><summary>Answer</summary><code>.</code> is this folder; <code>..</code> is the folder above.</details>
+
 ## You will be able to
 - explain what PATH is and how the shell finds programs
 - fix "not recognized" / "command not found" in the most common cases
@@ -37,7 +45,7 @@ Get-Command py                # where does "py" actually live?
 1. `cd` into `courses\course1-terminal\1f_path`.
 2. Try `hello.cmd` (it fails: read the message), then `.\hello.cmd`. (Mac/Linux: `sh hello.sh`.)
 3. Run `$env:PATH -split ';'` and `Get-Command py` and look at the output. (Your folders will differ from anyone else's.)
-4. Open [`answers.txt`](answers.txt), answer every question, save, then check from the main course folder: `py -m pytest -k test_1f`
+4. Open [`answers.txt`](answers.txt), answer every question, save, then check from the main course folder: `py check.py 1f`
 
 ## Common mistakes
 | You see | It means | Fix |

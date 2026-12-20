@@ -4,6 +4,14 @@
 
 **Time:** 25–40 min · **Before you start:** [1c: paths](../1c_paths/README.md)
 
+## Remember?
+Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
+
+1. From 1c: you're in <code>C:\Users\milo</code>. Where is <code>Documents\notes.txt</code>?
+   <details><summary>Answer</summary><code>C:\Users\milo\Documents\notes.txt</code>: a relative path starts where you are.</details>
+2. From 1a: what does the Tab key do in the terminal?
+   <details><summary>Answer</summary>It finishes a file or folder name you've started typing.</details>
+
 ## You will be able to
 - make folders and small text files from the terminal
 - copy and move files, and know the difference
@@ -59,7 +67,7 @@ Using only the terminal, from inside `1d_build`, make this:
 1. `cd` into `courses\course1-terminal\1d_build` (check with `pwd`).
 2. Make the folders, move and copy the files, and create `notes.txt`. Check your work with `ls` and `ls my_project\docs`.
 3. Open [`answers.txt`](answers.txt), answer the questions, and set `built: yes`. Save.
-4. Go back to the main course folder and check: `py -m pytest -k test_1d`
+4. Go back to the main course folder and check: `py check.py 1d`
 
 Every folder you make must contain at least one file, because Git (and so GitHub's grader) ignores empty folders.
 
