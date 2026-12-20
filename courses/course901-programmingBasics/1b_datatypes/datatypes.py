@@ -8,7 +8,7 @@ Useful reading: https://www.w3schools.com/python/python_datatypes.asp
 def type_name(value) -> str:
     """Return the name of value's type: type_name(3) == "int", type_name("x") == "str"."""
     # FILLMEIN hint: type(value) gives the type; types have a __name__
-    raise NotImplementedError("FILLMEIN")
+    return type(value).__name__
 
 
 def to_number(text: str):
@@ -17,13 +17,24 @@ def to_number(text: str):
     to_number("42") == 42      to_number("3.5") == 3.5      to_number(" -7 ") == -7
     """
     # FILLMEIN hint: try int(...) first; if it raises ValueError, use float(...)
-    raise NotImplementedError("FILLMEIN")
+    try:
+        return int(text)
+    except ValueError:
+        return float(text)
 
 
 def word_counts(sentence: str) -> dict:
     """Count words, case-insensitively: word_counts("the cat The") == {"the": 2, "cat": 1}"""
     # FILLMEIN hint: str.lower(), str.split(), and a dict
-    raise NotImplementedError("FILLMEIN")
+    sentence = sentence.lower()
+    s = sentence.split()
+    d = {}
+    for w in s:
+        if w in d:
+            d[w]+=1
+        else:
+            d[w] = 1
+    return d
 
 
 def evens(numbers: list) -> list:
