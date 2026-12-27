@@ -28,6 +28,15 @@ explains them in plain language, and every lesson explains its own new words.
 
 Then go to the **[course list](../courses/README.md)** and start the first course that isn't finished.
 
+## Where to read, where to work
+
+* **Read** the lessons on the **[course website](https://meltingscales.github.io/MiloCyberCourse/)**. Point at a word with a dotted underline (or tap it) to see what it means.
+  The same pages are in the course folder on your PC, so you can also read them without internet.
+* **Do** the exercises on your PC, in VS Code. The website can't see or check your answers; the grader on your PC does that.
+  Two shortcuts to know from day one in VS Code: **Ctrl+P** finds a file by its name, and **Ctrl+Shift+F** finds text in all files
+  ([more in Your editor](EDITOR.md#3-finding-things-by-name-or-by-the-text-inside)).
+  When a lesson links to a file like `answers.txt`, open the copy in your own course folder. The website's link only shows you the blank original.
+
 ## How the course is organised
 
 * **The beginner path**, course0 to course9: do these in order. Each one assumes only the ones before it.
