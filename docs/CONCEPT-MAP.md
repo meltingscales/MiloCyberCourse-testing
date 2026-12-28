@@ -5,7 +5,7 @@
 This page lists the big ideas of the course, where each is first taught, and where it comes back. Use it to write each lesson's
 "Remember?" questions and its "Connects to" links ([lesson template](LESSON-TEMPLATE.md), rules in [CLAUDE.md](../CLAUDE.md)).
 
-Item ids: `0b` = core course0 lesson b, `F3` = trackF, `p4c` = parked course904, `A2f` / `B3e` / `C6a` = tracks A / B / C.
+Item ids: `0b` = core course0 lesson b, `F3` = trackF, `G3` = trackG, `p4c` = parked course904, `A2f` / `B3e` / `C6a` = tracks A / B / C.
 *Planned* = a course that isn't written yet: when you write it, use this column and then move the entry into "Comes back in".
 
 ## How recall is scheduled
@@ -35,18 +35,27 @@ they ask about has passed (`grader/recall.py`).
 | **PATH and how commands are found** | 1f | F1 (`.\script.ps1`), the setup check | course4, course8 (`$PATH` on Linux) |
 | **Reading errors; kinds of problem** | 0f | 1f ("not recognized"), F1, the grader's `SETUP:`/`SYNTAX:` labels, [When you're stuck](../guide/WHEN-YOU-ARE-STUCK.md), p1d (debugger) | course4 (tracebacks) |
 | **Shells and terminals** | 1a, 1g | trackF (PowerShell scripts), trackB (bash in WSL) | course8 |
-| **Local vs remote** | 0c | p0b (SSH: logging in to another computer) | course2 (networks), course8 |
+| **Local vs remote** | 0c | 2a (clients and servers), 2b (localhost), p0b (SSH: logging in to another computer) | course8 |
 | **Automation: write it once, run it often** | 1a ("why type?") | F1 (scripts), every trackF and p4 item | course9 |
 | **Variables, conditions, loops** | F1, F3 (PowerShell) | p1a–p1f (Python), A2i (a loop in assembly), C6 (loops over data structures) | course5: one lesson each, with "you met this in F3" links |
 | **Functions** | F8 | p1f, B3 (C functions), C6 (methods) | course5 |
 | **Records: objects, rows, structs** | F2, F4 | p4b (dicts), p4g (DataFrame rows), C6b (tuples), B3f (structs) | course5 (dicts) |
-| **Tables, CSV and spreadsheets** | F4, F5 | p4a, p4b, p4g (pandas), p4i (Excel), p4j (cleanup) | course9, trackG (tables, joins) |
-| **Grouping and summarising** | F5 | F6 (count per account), p4c (top attackers), p4d, p4g (`groupby`) | course9, trackG (`GROUP BY`) |
-| **Text vs numbers (data types)** | F4 (`[int]` on CSV text) | p1b (types), p1e (`input()` gives text), A2f (binary, two's complement), B3c (bytes, the null byte) | course5, trackG (`CAST`) |
-| **Logs and detection** | 0f (reading messages), F6 (event 4625) | p4c (web access log), p4d (SSH brute force) | course7, course8 (system logs) |
-| **Passwords and authentication** | 0e (accounts), F6 (brute force) | p4e (leaked passwords), p0b (keys instead of passwords) | course3 (hashing), trackE (crypto) |
+| **Tables, CSV and spreadsheets** | F4, F5, G1 | G4 and G5 (joining tables), p4a, p4b, p4g (pandas), p4i (Excel), p4j (cleanup) | course9 |
+| **Grouping and summarising** | F5 | F6 (count per account), p4c (top attackers), p4d, p4g (`groupby`), G3 (`GROUP BY`), G8, G9 (per trip, then per boat) | course9 |
+| **Text vs numbers (data types)** | F4 (`[int]` on CSV text) | p1b (types), p1e (`input()` gives text), A2f (binary, two's complement), B3c (bytes, the null byte), G7 (`CAST`) | course5 |
+| **Missing values** | G2 (`NULL`) | G5 (rows without a match), G8 (unpaid jobs, cars still in the shop), G9 (trips without a report), G11 (computers without a patch), p4j (cleanup) | course5 (`None`), course9 |
+| **What should be there but isn't** | G5 (`LEFT JOIN`) | G9 (missing reports), G11 (missing patches: every pair first) | course7, course8 (hardening checks) |
+| **Ids that point at things** | 0d (PID) | G4 (primary and foreign keys), B3 (pointers), C6 (linked structures) | course7 |
+| **Logs and detection** | 0f (reading messages), F6 (event 4625) | G10 (login audit), p4c (web access log), p4d (SSH brute force) | course7, course8 (system logs) |
+| **Passwords and authentication** | 0e (accounts), F6 (brute force) | G10 (guessed passwords, spraying, accounts of leavers), p4e (leaked passwords), p0b (keys instead of passwords) | course3 (hashing), trackE (crypto) |
 | **Encodings and file formats** | 0b, F7 (zip, XML) | A2f (binary/hex), B3c, the UTF-16 note in 1d | course3 (encoding vs encryption vs hashing), trackE |
 | **Memory and data structures** | p1b (lists) | C6a (dynamic array), A2k (an array in LC-3), B3b (`malloc`), B3e (overflowing a buffer) | course5 (lists) |
+| **Addresses: who is this?** | 2b (private or public), 2c (same network?) | 2h (firewall rules), 2j, F6 and G10 (source addresses in a log), p4c, p4d | course7, course8 |
+| **Reading a name or link** | 2d (from the right) | 2g (certificates are about names), p4l (phishing triage) | course3, course7 |
+| **Ports and listening programs** | 2e | 2h, 2j, p0b (SSH, port 22) | course8 (services) |
+| **HTTP: requests, headers, status codes** | 2f | 2i, p4c (web access log) | course7, trackD |
+| **Layers: no single control is enough** | 2h (what a firewall can't do), 2c (segmentation) | 2g (the lock isn't trust) | course3 (defense in depth), course8 |
+| **Diagnose step by step, near to far** | 0f (kinds of problem) | 1f ("not recognized"), 2j (the checklist), p1d (debugger) | course4, course8 |
 
 ## When you add or change a lesson
 

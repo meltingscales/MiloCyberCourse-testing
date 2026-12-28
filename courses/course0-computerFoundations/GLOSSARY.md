@@ -192,6 +192,130 @@ A text format that nests named pieces inside each other with tags, like `<p>text
 ### Markdown
 A way to format plain text: `# Title` is a heading, a blank line starts a new paragraph. This course's README pages are Markdown (`.md`).
 
+## Databases
+
+### database
+An organized collection of tables that programs can search quickly. Behind most websites, shops and security tools there's one.
+
+### table, row and column
+A table holds one kind of thing, like one sheet of a spreadsheet. A **row** is one of those things; a **column** is one fact about every one of them.
+
+### SQL
+The language for asking a database questions ("S-Q-L" or "sequel"). One question is called a **query**.
+
+### NULL
+A database's way of saying "no value here": unknown or missing. It isn't zero or empty text, and nothing is *equal* to it, so you test with `IS NULL`.
+
+### GROUP BY
+The part of a query that puts rows with the same value together, to get one result row per group. Like a pivot table in Excel.
+
+### key
+A column that identifies rows. A **primary key** (often `id`) is different for every row. A **foreign key** holds the primary key of a row in another table, so it points at that row.
+Not the same as an SSH key or an encryption key.
+
+### JOIN
+Combine the rows of two tables that belong together, usually a foreign key with the primary key it points at. Rows without a match are left out.
+
+### LEFT JOIN
+A JOIN that keeps every row of the first table. Where the second table has no match, its columns are NULL.
+
+### CROSS JOIN
+Pair every row of one table with every row of another: 3 computers and 2 patches give 6 rows. Useful to list everything that *should* exist.
+
+### CTE (WITH)
+A named step at the start of a query (`WITH name AS (...)`), which the rest of the query can use like a table. CTE stands for "common table expression". Nothing is saved.
+
+### string
+A programmer's word for a piece of text.
+
+### data type
+What kind of value something is, like a whole number, a decimal number or text. The text "10" and the number 10 are different types.
+
+### cast
+Turn a value into another data type, like the text "10" into the number 10.
+
+## Networks
+
+### network
+Computers that can send data to each other. A **local network** (LAN) is one place, like your home; the internet connects millions of networks.
+
+### client and server
+Two roles in a conversation: the client asks, the server waits for requests and answers them. Your browser is a client. The same computer can be both.
+
+### router
+The device that connects one network to another, like your home network to the internet. (A **switch** connects devices inside one network.)
+
+### IP address
+The number that data is sent to on a network, like 192.168.1.23. IP stands for Internet Protocol.
+
+### private address
+An IP address that only works inside a local network. It starts with 10, with 192.168, or with 172.16 up to 172.31. Other addresses are nearly all public.
+
+### localhost
+This computer itself: 127.0.0.1. Data sent there never leaves your PC.
+
+### subnet
+A network, seen as a group of addresses that belong together. The **subnet mask** (255.255.255.0, or /24) says which part of the address they share.
+
+### default gateway
+The router that your PC sends everything to that's meant for another network.
+
+### DHCP
+The service that gives a device its IP address and network settings when it joins. It stands for Dynamic Host Configuration Protocol.
+
+### DNS
+The internet's address book: it finds the IP address that belongs to a name like example.com. It stands for Domain Name System.
+
+### domain name
+A name on the internet that somebody registered, like example.com. The owner can put more parts in front, like shop.example.com, so read a name from the right.
+
+### port
+A number that says which program on a computer the data is for. Websites use 443. If the IP address is a building, the port is a door.
+
+### protocol
+An agreed way for programs to talk to each other: who says what, and when. HTTP and DNS are protocols.
+
+### TCP and UDP
+Two ways to send data over a network. TCP checks that everything arrives, and sends lost parts again; UDP just sends, which is faster.
+
+### URL
+The full address of something on the web, like https://shop.example.com/cart. It has a protocol, a host and a path.
+
+### HTTP
+The protocol that browsers and web servers speak: a request, and then a response. It stands for Hypertext Transfer Protocol.
+
+### header
+An extra line of information that goes with a web request or response, like the kind of content.
+
+### status code
+The number that says how a web request went. 200 is OK, 404 means there's no such page, and codes starting with 5 are problems on the server.
+
+### cache
+A copy that's kept for a while, so it doesn't have to be fetched again. It's also why you sometimes see an old version of a page.
+
+### firewall
+A guard that allows or blocks network traffic, by rules about addresses and ports. Windows has one, and so does your router.
+
+## Security
+
+### encryption
+Scrambling data so that only somebody with the right key can read it.
+
+### HTTPS
+HTTP inside an encrypted connection, so nobody in between can read or change it. It doesn't mean that the site itself is honest.
+
+### certificate
+A digital ID card that ties a website's name to its encryption key, signed by an authority that your browser trusts.
+
+### brute-force attack
+Trying many passwords, usually with a program, until one works. In a log it looks like many failed logins on one account in a short time.
+
+### password spraying
+Trying one common password on many different accounts. Each account fails only once or twice, so it's easy to miss.
+
+### patch
+An update that fixes a problem in a program, often a security hole. "Patching" means installing them.
+
 ## Git and GitHub
 
 ### Git

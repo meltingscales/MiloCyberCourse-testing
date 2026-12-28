@@ -54,6 +54,18 @@ text = "Finish terminal foundations (course1)"
 needs = ["course1"]
 
 [[achievement]]
+id = "connected"
+title = "Connected"
+text = "Finish networks, assessment included (course2)"
+needs = ["course2"]
+
+[[achievement]]
+id = "first-responder"
+title = "It's always DNS"
+text = "Solve five network problems with one checklist (2j)"
+needs = ["2j"]
+
+[[achievement]]
 id = "first-script"
 title = "Automator"
 text = "Write your first script (F1)"
@@ -70,6 +82,30 @@ id = "toolsmith"
 title = "Toolsmith"
 text = "Finish the PowerShell track (trackF)"
 needs = ["trackF"]
+
+[[achievement]]
+id = "joiner"
+title = "Joined up"
+text = "Combine tables with JOIN and LEFT JOIN (G4 and G5)"
+needs = ["G4", "G5"]
+
+[[achievement]]
+id = "shop-accountant"
+title = "Shop accountant"
+text = "Find out which jobs lose money in the auto shop (G8)"
+needs = ["G8"]
+
+[[achievement]]
+id = "night-watch"
+title = "Night watch"
+text = "Find a guessed password and a forgotten account in the login audit (G10)"
+needs = ["G10"]
+
+[[achievement]]
+id = "query-master"
+title = "Query master"
+text = "Finish the SQL track, assessment included (trackG)"
+needs = ["trackG"]
 
 [[achievement]]
 id = "it-stuck"

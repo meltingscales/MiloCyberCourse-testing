@@ -15,7 +15,7 @@ One exception: course7-practicalSecurity can be started any time after course3.
 
 - ✅ **[course0-computerFoundations](course0-computerFoundations/README.md)**: what an operating system does, files and programs, processes, users and admin rights, reading errors, a glossary
 - ✅ **[course1-terminal](course1-terminal/README.md)**: the shell, the prompt, folders and paths, running programs, PATH, "command not found"
-- 🚧 **course2-networks**: clients and servers, IP addresses, DNS, ports, TCP/UDP, HTTP and HTTPS, what happens when you open a website
+- ✅ **[course2-networks](course2-networks/README.md)**: clients and servers, IP addresses, DNS, ports, TCP/UDP, HTTP and HTTPS, what happens when you open a website
 - 🚧 **course3-securityFoundations**: threats, vulnerabilities and risk, authentication vs authorization, hashing vs encryption, phishing, logs, ethics
 - 🚧 **course4-devEnvironment**: VS Code, source files, running a program, choosing the Python interpreter, reading error messages, the debugger, a setup check
 - 🚧 **course5-pythonFromZero**: Python one concept at a time, with the old course1 projects as milestones
@@ -126,14 +126,22 @@ Everything is built from scratch, and the grader counts operations to check Big-
 
 - cryptopals challenges, TLS and SSL basics (see the ideas below)
 
-### 🚧 trackG-sql (planned; opens after course1)
+### ✅ [trackG-sql](trackG-sql/README.md) (opens after course1)
 
 Asking questions of a database with SQL. No Python needed, and nothing extra to install.
 
-- Basics: `SELECT`, `WHERE`, `ORDER BY`, counting and grouping
-- Joins: combining tables, and finding what's missing
-- Text and types: cleaning up strings, `CAST`, dates
-- Projects: an auto shop (wait times, profit), fishery yields, a login audit, a patch inventory
+- ✅ G1 [Tables and SELECT](trackG-sql/G1_select/README.md): `SELECT`, `FROM`, `LIMIT`, `DISTINCT`
+- ✅ G2 [Choosing and sorting rows](trackG-sql/G2_where_order/README.md): `WHERE`, `ORDER BY`, `NULL`
+- ✅ G3 [Counting and grouping](trackG-sql/G3_group/README.md): `COUNT`, `SUM`, `GROUP BY`, `HAVING`
+- ✅ G4 [Joining tables](trackG-sql/G4_join/README.md): keys, `JOIN`, three tables
+- ✅ G5 [Finding what's missing](trackG-sql/G5_left_join/README.md): `LEFT JOIN`, `COALESCE`
+- ✅ G6 [Cleaning up text](trackG-sql/G6_text/README.md): `TRIM`, `LIKE`, `SUBSTR`
+- ✅ G7 [Casts and dates](trackG-sql/G7_casts/README.md): `CAST`, rounding, time between dates
+- ✅ G8 [Project: the auto shop](trackG-sql/G8_auto_shop/README.md): wait times, profit, unpaid bills
+- ✅ G9 [Project: fishery yields](trackG-sql/G9_fishery/README.md): `WITH`, totals that come out too big, missing reports
+- ✅ G10 [Project: the login audit](trackG-sql/G10_login_audit/README.md): a table joined with itself, guessed passwords
+- ✅ G11 [Project: the patch inventory](trackG-sql/G11_patches/README.md): `CROSS JOIN`, what should be there but isn't
+- ✅ G12 [The assessment](trackG-sql/G12_assessment/README.md): 6 queries and 20 questions on a new database
 
 ### 🚧 ideas for future tracks
 - android button toggle app (simple, shows/hides a picture of a cat)
