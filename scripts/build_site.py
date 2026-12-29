@@ -24,8 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "site"
 GITHUB = "https://github.com/meltingscales/MiloCyberCourse"
 GLOSSARY = "courses/course0-computerFoundations/GLOSSARY.md"
-PICTURES = {".svg", ".png", ".jpg", ".gif"}
-GUIDE = ["START-HERE", "SETUP", "EDITOR", "CHECKING-YOUR-WORK", "WHEN-YOU-ARE-STUCK", "GETTING-UPDATES"]
+SERVED = {".svg", ".png", ".jpg", ".gif", ".pdf"}
+GUIDE = ["START-HERE", "SETUP", "EDITOR", "CHECKING-YOUR-WORK", "WHEN-YOU-ARE-STUCK", "GETTING-UPDATES", "CERTIFICATIONS", "PORTFOLIO"]
 GROUPS = {"core": "The beginner path", "track": "Later tracks (optional)", "parked": "Parked: being reorganised"}
 
 # Code comes first, so a link inside a code example is left alone.
@@ -37,7 +37,7 @@ def page_title(rel: str) -> str:
 
 
 def lesson_page(folder: str, item_id: str) -> str | None:
-    """The README of an item: 0a -> 0a_*/, and p1d / A2a -> 1d_*/ / 2a_*/ (parked and track folders kept their old names)."""
+    """The README of an item: 0a -> 0a_*/, and p4a / A2a -> 4a_*/ / 2a_*/ (parked and track folders kept their old names)."""
     for prefix in (item_id, item_id[1:]):
         for readme in (ROOT / "courses" / folder).glob(f"{prefix}_*/README.md"):
             return readme.relative_to(ROOT).as_posix()
@@ -62,6 +62,8 @@ def sidebar() -> tuple[str, list[str]]:
         for course in (c for c in courses if c["group"] == group):
             title = f"{course['id']}: {course['title']}"
             readme = f"courses/{course['folder']}/README.md"
+            if group == "track" and course["status"] == "planned" and not course.get("item"):
+                continue  # only an idea so far: it's in "All courses" (the same rule as game.is_idea)
             if not (ROOT / readme).exists():
                 lines.append(f"- [{title}]()")  # no page yet: mdBook shows it greyed out
                 continue
@@ -102,7 +104,7 @@ def web_links(rel: str, text: str, pages: set[str], tips: dict[str, str]) -> str
             return link(target, tips.get(anchor, ""))
         if name in pages:  # mdBook turns README.md into index.html, but not the links to it
             return link(re.sub(r"README\.md(?=#|$)", "index.md", target))
-        if dest.suffix in PICTURES:
+        if dest.suffix in SERVED:
             return match.group(0)
         url = f"{GITHUB}/{'tree' if dest.is_dir() else 'blob'}/main/{name}" + (f"#{anchor}" if anchor else "")
         on_pc = name.startswith("courses/") and dest.is_file()
@@ -126,7 +128,7 @@ def main() -> int:
         text = (ROOT / rel).read_text(encoding="utf-8")
         (src / rel).write_text(web_links(rel, text, set(pages), tips), encoding="utf-8")
         for picture in (ROOT / rel).parent.iterdir():
-            if picture.suffix in PICTURES:
+            if picture.suffix in SERVED:
                 shutil.copy(picture, (src / rel).parent)
     (src / "SUMMARY.md").write_text(summary, encoding="utf-8")
     result = subprocess.run([mdbook, "build", *(["--open"] if "--open" in sys.argv[1:] else []), str(OUT)])

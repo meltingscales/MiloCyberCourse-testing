@@ -1,11 +1,14 @@
 """Tests of XP, badges, the skill tree and the "My answers" page."""
 import sys
 import tomllib
+from datetime import date
 from pathlib import Path
 
 import game
 import helpers
+import recall
 import report
+import skills
 
 ROOT = Path(__file__).resolve().parent.parent
 COURSES = tomllib.loads((ROOT / "curriculum.toml").read_text(encoding="utf-8"))["course"]
@@ -35,8 +38,11 @@ def test_lessons_give_xp_and_badges_and_unknown_ids_give_nothing():
     assert "solid-ground" in titles(game.standing(lessons("course0"), {}))
 
 
-def test_free_examples_give_nothing():
-    assert (game.standing({"p4a", "B3c"}, {}).xp, titles(game.standing({"p4a", "B3c"}, {}))) == (0, set())
+def test_free_examples_give_nothing(monkeypatch):
+    curriculum = {"course": [{"id": "x", "item": [{"id": "x1", "xp": 0}, {"id": "x2"}]}]}  # a lesson with xp = 0 passes untouched
+    real = game._toml
+    monkeypatch.setattr(game, "_toml", lambda name: curriculum if name == "curriculum.toml" else real(name))
+    assert (game.standing({"x1"}, {}).xp, titles(game.standing({"x1"}, {}))) == (0, set())
 
 
 def test_reviews_add_xp_by_the_best_step_ever_reached():
@@ -54,10 +60,25 @@ def test_everything_done_reaches_the_top_level():
 
 def test_skill_tree_opens_step_by_step():
     tree = flat(game.skill_tree(set()))
-    assert set(tree) == {c["id"] for c in COURSES if c["group"] != "parked"}
-    assert [tree[i].state for i in ("course0", "course1", "trackF", "course3")] == ["open", "locked", "locked", "planned"]
+    ideas = {c["id"] for c in COURSES if game.is_idea(c)}     # planned tracks without lessons stay out
+    assert set(tree) == {c["id"] for c in COURSES if c["group"] != "parked"} - ideas
+    assert [tree[i].state for i in ("course0", "course1", "trackF")] == ["open", "locked", "locked"]
+    assert {i for i, b in tree.items() if b.state == "planned"} == {c["id"] for c in COURSES if c["status"] == "planned"} - ideas
     tree = flat(game.skill_tree(lessons("course0") | lessons("course1")))
     assert [tree[i].state for i in ("course0", "course1", "trackF")] == ["done", "done", "open"]
+
+
+def test_a_lesson_added_later_takes_nothing_away():
+    added = {i["id"]: i["added_after"] for c in COURSES for i in c.get("item", []) if "added_after" in i}
+    assert added["2l"] == added["2m"] == "2k" and added["3o"] == "3n"
+    before = (lessons("course0") | lessons("course1") | lessons("course2") | lessons("course3")) - added.keys()  # finished before the lessons existed
+    assert {"connected", "defender"} <= titles(game.standing(before, {}))
+    tree = flat(game.skill_tree(before))
+    assert (tree["course2"].state, tree["course3"].state, tree["course6"].state) == ("done", "done", "open")
+    # somebody who hasn't passed the assessment yet needs them all, and the assessment itself doesn't ask for them
+    assert "connected" not in titles(game.standing(before - {"2k"}, {})) and "connected" in titles(game.standing(lessons("course2"), {}))
+    tree = flat(game.skill_tree(lessons("course0") | lessons("course1") | {"2a"}))
+    assert (tree["course2"].done, tree["course2"].total) == (1, len(lessons("course2")))
 
 
 def test_only_what_is_new_is_announced():
@@ -84,3 +105,11 @@ def test_page_escapes_answers_and_hides_untouched_lessons(tmp_path, monkeypatch)
     assert "Untouched" not in page
     assert "1 question(s) answered, 0 right" in page and "not answered yet" in page
     assert "First step" in page and "course0" in page
+
+
+def test_page_shows_how_far_the_ideas_have_come():
+    state = recall.empty_state()
+    recall.record_passes(state, ["0b", "1d"], date(2027, 1, 4))
+    page = report.render([], {"0b", "1d"}, game.standing_of(state), skills.skills(state, []))
+    assert "Files, extensions and real file types: <strong>Application</strong>" in page and "Not yet" not in page
+    assert "started here" not in report.render([], {"0b"}, game.standing({"0b"}, {}))  # on GitHub, where only the lessons are known

@@ -11,6 +11,8 @@ Fails (exit 1) when:
     (each item must be listed under the course whose folder the grader's marker names);
   * spaced recall: an item with `minutes` (written to the lesson template) has no `recalls`, unless nothing comes before it;
     a `recalls` id doesn't come earlier (it must be reachable through `requires`); or the lesson's README has no "## Remember?".
+  * exam markers: an item has no `certs` field (except in cert_report.py's PENDING courses), or it names an exam or objective that
+    certifications.toml doesn't have, or an unknown kind of evidence. An objective that we chose but no lesson teaches is only a warning.
   * achievements.toml: a badge names an unknown lesson or course, has no condition or several, or the levels don't start at 0 and go up.
 Stdlib only (tomllib, Python 3.11+).
 """
@@ -18,6 +20,8 @@ import re
 import sys
 import tomllib
 from pathlib import Path
+
+import cert_report
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
 errors: list[str] = []
@@ -78,6 +82,8 @@ def main() -> int:
                 err(f"duplicate id {iid}")
             ids[iid] = "item"
             requires[iid] = item.get("requires", [])
+            if "added_after" in item and item["added_after"] not in [i["id"] for i in course["item"]]:
+                err(f"item {iid}: added_after must be an item of the same course (its assessment)")
             listed[folder].add(iid)
             m = item.get("minutes")
             if m is not None and not (isinstance(m, list) and len(m) == 2 and 0 < m[0] <= m[1]):
@@ -128,7 +134,8 @@ def main() -> int:
             elif r not in prior:
                 err(f"item {iid}: recalls {r}, which doesn't come before it (not reachable through `requires`)")
         if recalls:
-            readmes = sorted((ROOT / "courses" / folder).glob(f"{iid}_*/README.md"))
+            # A2a -> 2a_*/: tracks A to C kept their old folder names
+            readmes = [p for prefix in (iid, iid[1:]) for p in (ROOT / "courses" / folder).glob(f"{prefix}_*/README.md")]
             if readmes and "## Remember?" not in readmes[0].read_text(encoding="utf-8"):
                 err(f"item {iid}: {readmes[0].relative_to(ROOT).as_posix()} has no \"## Remember?\" section")
 
@@ -147,6 +154,9 @@ def main() -> int:
             if r not in ids:
                 err(f"achievements.toml: {badge['id']} needs unknown id {r!r}")
 
+    cert_errors, cert_warnings = cert_report.problems(cert_report.read_toml(ROOT / "certifications.toml"), courses)
+    errors.extend(cert_errors)
+
     graded = grader_items()
     for folder, items in graded.items():
         if folder not in listed:
@@ -158,6 +168,8 @@ def main() -> int:
         for iid in sorted(items - graded.get(folder, set())):
             err(f"curriculum.toml item {iid} ({folder}) has no grader test")
 
+    for w in cert_warnings:
+        print("warning:", w)
     if errors:
         print("curriculum.toml problems:")
         for e in errors:

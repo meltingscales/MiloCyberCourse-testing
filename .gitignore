@@ -9,14 +9,26 @@ build/
 a.out
 .venv/
 
+# trackB: compiled programs (files without a dot in their name), and the secret of 3e
+courses/trackB-C/*/*
+!courses/trackB-C/*/*.*
+courses/trackB-C/3e_dangerous/secret.txt
+
 # the learner's own progress (review.py)
 .milo/
 # the page made by: py check.py --report=my-answers.html
 my-answers.html
 
-# course904 outputs + your private data exports (never commit those!)
-courses/course904-pythonExcel/4k_my_data/my_spotify_data/
-courses/course904-pythonExcel/4i_excel/report.xlsx
-courses/course904-pythonExcel/4j_cleanup/signups_clean.csv
+# course9 outputs + your private data exports (never commit those!)
+courses/course9-dataAutomation/9k_my_data/my_spotify_data/
+courses/course9-dataAutomation/9i_excel/report.xlsx
+courses/course9-dataAutomation/9i_excel/demo.xlsx
+courses/course9-dataAutomation/9h_charts/demo_*.png
+courses/course9-dataAutomation/9j_cleanup/signups_clean.csv
+courses/course9-dataAutomation/9j_cleanup/demo_clean.csv
 # 0b: a harmless text file named like a program, on purpose (the lesson is about spotting it)
 !courses/course0-computerFoundations/0b_files_and_extensions/sample_downloads/invoice.pdf.exe
+
+# 5r writes these; try.py is where learners type a lesson's examples
+courses/course5-pythonFromZero/5r_files/*_out.txt
+courses/course5-pythonFromZero/*/try.py

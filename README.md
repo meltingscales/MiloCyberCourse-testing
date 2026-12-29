@@ -34,22 +34,28 @@ All courses, with every lesson listed: **[courses/README.md](courses/README.md)*
 
 | Group | Courses | Status |
 |-------|---------|--------|
-| **The beginner path**: do in order | [course0 computer foundations](courses/course0-computerFoundations/README.md) · [course1 terminal](courses/course1-terminal/README.md) · [course2 networks](courses/course2-networks/README.md) · course3 security foundations · course4 your dev environment · course5 Python from zero · course6 Git · course7 practical security · course8 Linux · course9 data and automation | ✅ course0–2 ready, 🚧 course3–9 being written |
-| **Parked**: older material being reorganised | [course900-git](courses/course900-git/README.md) · [course901-programmingBasics](courses/course901-programmingBasics/README.md) · [course904-pythonExcel](courses/course904-pythonExcel/README.md) | ✅ works, graded |
-| **Later tracks**: optional advanced topics | [trackF-powershell](courses/trackF-powershell/README.md) (open after course1) · [trackA-architecture](courses/trackA-architecture/README.md) · [trackB-C](courses/trackB-C/README.md) · [trackC-dataStructures](courses/trackC-dataStructures/) · [trackG-sql](courses/trackG-sql/README.md) (open after course1) · trackD web security · trackE crypto | ✅ A–C, F and G ready, 🚧 D, E |
+| **The beginner path**: do in order | [course0 computer foundations](courses/course0-computerFoundations/README.md) · [course1 terminal](courses/course1-terminal/README.md) · [course2 networks](courses/course2-networks/README.md) · [course3 security foundations](courses/course3-securityFoundations/README.md) · [course4 your dev environment](courses/course4-devEnvironment/README.md) · [course5 Python from zero](courses/course5-pythonFromZero/README.md) · [course6 Git](courses/course6-git/README.md) (open after course3) · [course7 practical security](courses/course7-practicalSecurity/README.md) (open after course3) · [course8 Linux](courses/course8-linux/README.md) · [course9 data and automation](courses/course9-dataAutomation/README.md) · [course10 the capstone](courses/course10-capstone/README.md) | ✅ ready |
+| **Later tracks**: optional advanced topics | [trackF-powershell](courses/trackF-powershell/README.md) (open after course1) · [trackG-sql](courses/trackG-sql/README.md) (open after course1) · [trackE-crypto](courses/trackE-crypto/README.md) (open after course3) · [trackA-architecture](courses/trackA-architecture/README.md) · [trackB-C](courses/trackB-C/README.md) · [trackC-dataStructures](courses/trackC-dataStructures/README.md) · [trackD-webSecurity](courses/trackD-webSecurity/README.md) | ✅ ready |
 
 ### Reference
 
 * **[Daily review](guide/CHECKING-YOUR-WORK.md#your-daily-review-5-minutes)**: `py review.py`, 5 minutes a day to remember what you learned
+* **[Mixed lab](guide/CHECKING-YOUR-WORK.md#once-a-week-a-mixed-lab-10-minutes)**: `py review.py --mixed`, 10 questions from every course you've finished, now and then
+* **[Hints](guide/CHECKING-YOUR-WORK.md#hints-one-step-at-a-time)**: `py check.py 0b --hint`, one small step at a time, when you're stuck on a question
+* **[Lesson feedback](guide/CHECKING-YOUR-WORK.md#tell-us-how-the-lesson-went-1-minute)**: `py feedback.py 0a`, 1 minute after a lesson to say what was clear and where you got stuck
+* **[Certificates](guide/CERTIFICATIONS.md)**: which exams this course touches, what it leaves out, and what to do before you book one
+* **[Your portfolio](guide/PORTFOLIO.md)**: which of your work you can show to others, and how
 * **[Glossary](courses/course0-computerFoundations/GLOSSARY.md)**: plain meanings for every technical word in the course
 
 ### For mentors and maintainers
 
+* [Mentor guide](docs/MENTOR-GUIDE.md): what to ask at each checkpoint, and signing off with `py mentor.py`; [marking the capstone](docs/CAPSTONE-MARKING.md)
 * [Revamp roadmap 2026](docs/REVAMP-ROADMAP-2026.md): the plan for rebuilding the course into a beginner path
 * [Milo's curriculum feedback](docs/Milo_Cyber_Course_Curriculum_Feedback.md): what the roadmap responds to
 * [Lesson template](docs/LESSON-TEMPLATE.md): the structure every new lesson follows
 * [scripts/build_site.py](scripts/build_site.py): builds the website from these Markdown files
 * [curriculum.toml](curriculum.toml): the default path, prerequisites and mentor checkpoints, in a form the grader can read
+* [certifications.toml](certifications.toml): the exam objectives that we chose; `python3 scripts/cert_report.py` shows which lessons cover them
 * [CLAUDE.md](CLAUDE.md): notes for AI agents working on the course
 * Reference solutions: [MiloCyberCourse-solutions](https://github.com/meltingscales/MiloCyberCourse-solutions)
 

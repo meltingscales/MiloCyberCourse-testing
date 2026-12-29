@@ -4,6 +4,8 @@
 
 **Time:** 25–40 min · **Before you start:** [1a: meet the terminal](../1a_meet_the_terminal/README.md)
 
+**Ready?** Can you run `whoami` in the terminal, and point at the prompt? If not, reread [1a](../1a_meet_the_terminal/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 
@@ -11,6 +13,9 @@ Answer in your head first, then open the answer. Bringing an old idea back is wh
    <details><summary>Answer</summary><code>py</code> is the command; <code>hello.py</code> and <code>--shout</code> are arguments.</details>
 2. From 0b: what's the difference between a file and a folder?
    <details><summary>Answer</summary>A file holds data; a folder holds files and other folders.</details>
+
+## Why it matters
+When you investigate a computer, nobody shows you the way. You look, go one step further, and look again.
 
 ## You will be able to
 - find out which folder the shell is in
@@ -54,6 +59,8 @@ you're probably in the wrong folder, so run `ls` and look.
 
 ## Demo
 
+**Where:** the main course folder. Not sure if you're there? Run `pwd`: the last word should be `MiloCyberCourse`. **Goal:** go in, look, and come back.
+
 ```powershell
 pwd                         # e.g.  C:\Users\milo\Documents\GitHub\MiloCyberCourse
 ls                          # courses, grader, guide, README.md, ...
@@ -62,6 +69,51 @@ ls                          # course0-computerFoundations, course1-terminal, ...
 cd ..                       # back up
 pwd                         # ...\MiloCyberCourse again
 ```
+
+**You should see** the prompt change after each `cd`. Lost? Close the terminal and open a new one: VS Code starts it in the main course folder again.
+
+## More examples
+
+For those who like to see it once more. These use a made-up folder, so read along and don't type them:
+
+```text
+C:\shop\
+├── readme.txt
+├── orders\
+└── photos\
+    └── 2025\
+```
+
+**1. Which of these is a folder?** In PowerShell, `ls` prints more than names. Look at the *first* letter of each line:
+
+```text
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        12/01/2026     09:14                orders
+d-----        12/01/2026     09:16                photos
+-a----        12/01/2026     09:20            412 readme.txt
+```
+
+`d` stands for directory, so you can `cd` into `orders` and `photos`. `readme.txt` starts with `-`: it's a file, so use `cat`. Only a file has a number under Length, its size.
+
+**2. No going sideways.** You're in `orders` and want to go to `photos`:
+
+```text
+PS C:\shop\orders> cd photos
+Cannot find path 'C:\shop\orders\photos' because it does not exist.
+```
+
+The message shows where the shell looked: *inside* `orders`. The folder `photos` is next to it, not in it. First go up with `cd ..`, and then `cd photos`.
+
+**3. A name with a space.** `cd Old letters` gives an error, because the shell sees two arguments (1a). Put quotes around the name: `cd "Old letters"`. Or type `cd Old` and press **Tab**: PowerShell adds the quotes for you.
+
+**4. Now you.** You're in `C:\shop\photos\2025`, and want to read `readme.txt`, using only `cd ..` and `cat`. What do you type?
+
+<details><summary>Answer</summary>
+
+`cd ..` (now in `photos`), `cd ..` again (now in `shop`), and then `cat readme.txt`. `pwd` shows in between where you are.
+
+</details>
 
 ## Your turn: find the treasure
 
@@ -83,6 +135,13 @@ There's a small maze of folders in this lesson: `1b_look_around\maze`. Somewhere
 | `Cannot find path ... because it does not exist` | that folder isn't inside the current one | run `ls` to see what's actually here; check spelling |
 | `cat : Cannot find path` | the file isn't in the current folder | `ls` first, then `cat` a name you can see |
 | `no tests ran` / `0 selected` from pytest | you ran it from inside the maze | `cd ..` back to the main course folder first |
+
+## Explain it back
+Answer out loud, as if somebody asked you. Then compare.
+
+How do you find a file on a computer that you've never seen, with only three commands?
+
+<details><summary>One good answer</summary><code>pwd</code> to see where you are, <code>ls</code> to see what's there, <code>cd</code> to go further or back. Repeat until you find it.</details>
 
 ## Stop point
 ✅ Good place to stop, or carry on with [1c: paths](../1c_paths/README.md).

@@ -4,6 +4,8 @@
 
 **Time:** 45–75 min · **Before you start:** [2i: what happens when you open a website](../2i_open_a_website/README.md)
 
+**Ready?** Can you tell in order what happens when you open a website? If not, reread [2i](../2i_open_a_website/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 
@@ -53,6 +55,48 @@ In words:
 
 **3. Ask "who else has it?"** One PC, or everybody? One website, or all of them? That's often the quickest clue. If your phone works on the same Wi-Fi, the router and the provider are fine.
 
+## More examples
+
+Four more tickets, shorter than the ones below, and with other causes. Read them if you want to see the checklist at work first.
+
+**1. "The website is down!"** You go through the list for one PC:
+
+| Step | Result |
+|---|---|
+| 1. address | `10.6.0.41`, normal |
+| 2. ping the gateway | answers |
+| 3. ping outside | answers |
+| 4. nslookup | gives an address |
+| 5. port 443 | `True` |
+| 6. the browser | `404` |
+
+Everything works, the server included. The person clicked an old bookmark, and that page has moved. Next step: open the front page, and search from there.
+
+**2. It stops early.** The PC has `10.6.0.41`. `ping 10.6.0.1`, its gateway, says `Request timed out` four times. All colleagues are online. So it stops at step 2, and only for this PC: look at its cable or Wi-Fi. There's no point in testing DNS now. It *would* fail too, but only because nothing gets through.
+
+**3. Stars that mean nothing.**
+
+```text
+Tracing route to 198.51.100.77 over a maximum of 30 hops
+
+  1     2 ms     1 ms     1 ms  10.6.0.1
+  2     9 ms     8 ms     9 ms  192.0.2.1
+  3     *        *        *     Request timed out.
+  4    17 ms    16 ms    17 ms  198.51.100.77
+
+Trace complete.
+```
+
+Is line 3 the problem? No: line 4 is the goal, and it was reached *through* number 3. That router passes data on, and just doesn't answer questions about itself.
+
+**4. Now you.** On floor 2 nobody reaches anything: no websites, and not the file server on floor 1 either. Floor 1 is fine. Where do you look, and what can you rule out without touching a PC?
+
+<details><summary>Answer</summary>
+
+Rule out the provider, DNS and the websites: floor 1 uses the same ones, and they work. Look at what only floor 2 shares: its switch, or the cable from there to floor 1. "Who else has it?" did most of the work.
+
+</details>
+
 ## Try it
 
 Run the checklist on your own PC while everything works, so you know what "good" looks like:
@@ -77,10 +121,10 @@ Write your answers in [`answers.txt`](answers.txt), save, and check: `py check.p
 
 **For your portfolio (not graded):** write a short report about one ticket, for a colleague who knows nothing about networks. Four lines are enough:
 
-> **Problem:** what did the person notice?
-> **What I checked:** which steps worked, and which one failed?
-> **Cause:** what is wrong, and how do I know?
-> **Next step:** what should be done, and by whom?
+> * **Problem:** what did the person notice?
+> * **What I checked:** which steps worked, and which one failed?
+> * **Cause:** what is wrong, and how do I know?
+> * **Next step:** what should be done, and by whom?
 
 ## Common mistakes
 | You see or think | It means | Fix |

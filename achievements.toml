@@ -9,7 +9,14 @@
 #                    needs       lesson or course ids that must all be passed
 #                    lessons     this many lessons passed, any lessons
 #                    remembered  this many review questions still known after a month's gap
-# scripts/check_curriculum.py checks this file.
+# [[quest]]        id, title, text, `after` (lesson or course ids that must be passed before it's suggested), and exactly one goal:
+#                    labs           this many weekly mixed labs finished (py review.py --mixed)
+#                    feedback       feedback given on this many lessons (py feedback.py 0a)
+#                    without_hints  this many lessons passed without a hint
+#                    optional       this many optional lessons passed
+#                    track_lessons  this many lessons of optional tracks passed
+#                  Quests are for fun: no XP, no deadline, and one suggestion at a time, another one each week.
+# scripts/check_curriculum.py checks the levels and badges, scripts/check_lists.py the quests.
 
 [[level]]
 name = "Beginner"
@@ -38,7 +45,7 @@ needs = ["0b", "0d"]
 [[achievement]]
 id = "solid-ground"
 title = "Solid ground"
-text = "Finish computer foundations (course0)"
+text = "Finish computer foundations, assessment included (course0)"
 needs = ["course0"]
 
 [[achievement]]
@@ -50,8 +57,20 @@ needs = ["1b", "1c", "1d"]
 [[achievement]]
 id = "terminal"
 title = "At home in the terminal"
-text = "Finish terminal foundations (course1)"
+text = "Finish terminal foundations, assessment included (course1)"
 needs = ["course1"]
+
+[[achievement]]
+id = "down-to-the-gates"
+title = "Down to the gates"
+text = "Finish the architecture track, assessment included (trackA)"
+needs = ["trackA"]
+
+[[achievement]]
+id = "memory-keeper"
+title = "Memory keeper"
+text = "Finish the C track, assessment included (trackB)"
+needs = ["trackB"]
 
 [[achievement]]
 id = "connected"
@@ -64,6 +83,84 @@ id = "first-responder"
 title = "It's always DNS"
 text = "Solve five network problems with one checklist (2j)"
 needs = ["2j"]
+
+[[achievement]]
+id = "not-today"
+title = "Not today"
+text = "Sort five messages into real and fake (3h)"
+needs = ["3h"]
+
+[[achievement]]
+id = "advisor"
+title = "Trusted advisor"
+text = "Review a small company's security, then handle its incident (3m)"
+needs = ["3m"]
+
+[[achievement]]
+id = "defender"
+title = "Defender"
+text = "Finish security foundations, assessment included (course3)"
+needs = ["course3"]
+
+[[achievement]]
+id = "first-merge"
+title = "Two become one"
+text = "Merge a branch, and solve a conflict (6f, 6g)"
+needs = ["6f", "6g"]
+
+[[achievement]]
+id = "history-detective"
+title = "History detective"
+text = "Find the commit that changed the payment page (6l)"
+needs = ["6l"]
+
+[[achievement]]
+id = "committed"
+title = "Committed"
+text = "Finish Git and GitHub, assessment included (course6)"
+needs = ["course6"]
+
+[[achievement]]
+id = "nine-letters"
+title = "Nine letters"
+text = "Read and change permissions on Linux (8d)"
+needs = ["8d"]
+
+[[achievement]]
+id = "server-detective"
+title = "No way back"
+text = "Find and close every way back into a server (8n)"
+needs = ["8n"]
+
+[[achievement]]
+id = "administrator"
+title = "Administrator"
+text = "Finish Linux, assessment included (course8)"
+needs = ["course8"]
+
+[[achievement]]
+id = "link-inspector"
+title = "Link inspector"
+text = "See through five tricks in links and three mails (7a, 7b)"
+needs = ["7a", "7b"]
+
+[[achievement]]
+id = "needle"
+title = "Needle in a haystack"
+text = "Find one stolen account in a week of logins (7g)"
+needs = ["7g"]
+
+[[achievement]]
+id = "case-closed"
+title = "Case closed"
+text = "Solve the case of the wrong bank account, from the first mail to the report (7k)"
+needs = ["7k"]
+
+[[achievement]]
+id = "analyst"
+title = "Junior analyst"
+text = "Finish practical security, assessment included (course7)"
+needs = ["course7"]
 
 [[achievement]]
 id = "first-script"
@@ -80,7 +177,7 @@ needs = ["F6"]
 [[achievement]]
 id = "toolsmith"
 title = "Toolsmith"
-text = "Finish the PowerShell track (trackF)"
+text = "Finish the PowerShell track, assessment included (trackF)"
 needs = ["trackF"]
 
 [[achievement]]
@@ -108,6 +205,24 @@ text = "Finish the SQL track, assessment included (trackG)"
 needs = ["trackG"]
 
 [[achievement]]
+id = "code-breaker"
+title = "Code breaker"
+text = "Break Caesar's cipher (E2) and somebody's RSA key (E6)"
+needs = ["E2", "E6"]
+
+[[achievement]]
+id = "human-cipher"
+title = "Human cipher machine"
+text = "Encrypt a block by hand, two rounds, every bit (E8)"
+needs = ["E8"]
+
+[[achievement]]
+id = "pencil-and-paper"
+title = "Pencil and paper"
+text = "Finish the by-hand cryptography lessons, assessment included (E1 to E11)"
+needs = ["E11"]
+
+[[achievement]]
 id = "it-stuck"
 title = "It stuck"
 text = "Still know 5 review questions after a month"
@@ -124,3 +239,99 @@ id = "twenty-five"
 title = "Halfway up the staircase"
 text = "Pass 25 lessons, in any course"
 lessons = 25
+
+[[achievement]]
+id = "architect"
+title = "Built from scratch"
+text = "Build a list, a deque and a search tree yourself (C6a, C6d, C6e)"
+needs = ["C6a", "C6d", "C6e"]
+
+[[achievement]]
+id = "snake"
+title = "Snake charmer"
+text = "Get your own Snake running (C6g)"
+needs = ["C6g"]
+
+[[achievement]]
+id = "workshop"
+title = "Own workshop"
+text = "Repair a program that stops (4g) and one that's wrong without saying so (4h)"
+needs = ["4g", "4h"]
+
+[[achievement]]
+id = "first-program"
+title = "It does what I say"
+text = "Write a program that asks, decides and repeats (5e, 5h and 5k)"
+needs = ["5e", "5h", "5k"]
+
+[[achievement]]
+id = "from-zero"
+title = "From zero"
+text = "Finish Python from zero, assessment included (5a to 5x)"
+needs = ["5x"]
+
+[[achievement]]
+id = "the-key-stays-secret"
+title = "Without the key"
+text = "Read a secret out of AES, and change a message, without the key (E18, E19)"
+needs = ["E18", "E19"]
+
+[[achievement]]
+id = "capstone"
+title = "Case closed"
+text = "Solve a whole case, from the scope to the report (course10)"
+needs = ["course10"]
+
+[[achievement]]
+id = "signal-not-noise"
+title = "Signal, not noise"
+text = "Find a real attack between the false alarms, and write the report (9m and 9n)"
+needs = ["9m", "9n"]
+
+[[achievement]]
+id = "bug-hunter"
+title = "Seven holes"
+text = "Find, prove and repair the seven holes of the shop, and write the report (D10)"
+needs = ["D10"]
+
+[[quest]]
+id = "tell-us"
+title = "Tell us"
+text = "Say how one lesson went, in a minute: py feedback.py 0a"
+after = ["0a"]
+feedback = 1
+
+[[quest]]
+id = "mixed-bag"
+title = "Mixed bag"
+text = "Do one weekly mixed lab: py review.py --mixed"
+after = ["course0"]
+labs = 1
+
+[[quest]]
+id = "side-road"
+title = "Side road"
+text = "Try one lesson of an optional track, for example F1 or G1"
+after = ["course1"]
+track_lessons = 1
+
+[[quest]]
+id = "on-my-own"
+title = "On my own"
+text = "Pass ten lessons without using a hint"
+after = ["course0"]
+without_hints = 10
+
+[[quest]]
+id = "extra-window"
+title = "One extra"
+text = "Pass one lesson that's marked optional, for example 5v: a window with two buttons"
+after = ["5u"]
+optional = 1
+
+[[quest]]
+id = "well-mixed"
+title = "Well mixed"
+text = "Do four mixed labs, in any four weeks you like"
+after = ["course2"]
+labs = 4

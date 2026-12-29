@@ -26,7 +26,7 @@ hints and `FILLMEIN`. The learner is encouraged to use the `git` CLI eventually,
   also goes in `GUIDE` in the script. Preview: `python3 scripts/build_site.py --open`. Pages must read well on GitHub, in VS Code *and* there.
 * `courses/README.md`: the full course and item list (✅ ready / 🚧 planned). Each course README starts with a breadcrumb.
 * `courses/course0-computerFoundations/GLOSSARY.md`: plain-language definitions, one `###` heading per term so pages can
-  link to `GLOSSARY.md#term`. Link a jargon word to it the first time a page uses it, and add every new lesson's "New words".
+  link to `GLOSSARY.md#term`: a definition that makes sense on its own (the tooltip), then a line with an example, *See also* words and the lesson. Link a jargon word to it the first time a page uses it, and add every new lesson's "New words".
 * Write for the roadmap's learner profile: everyday computer user, no programming/terminal/Git background. Windows-first commands (`py check.py 0a`).
 
 ## Spaced recall and linking concepts (every lesson, every course)
@@ -60,6 +60,7 @@ Tick its checkboxes and add to its decision log as work lands.
   does) and `ps_error` (the first error, with its line). Each test runs the learner's and the reference script in separate temp
   folders on the same practice files, from `grader/trackf_data.py` (seed 0 = the shipped files, which the solutions repo's
   `tools/gen_trackF.py` writes into both repos; other seeds = variants), and compares stdout and files. Any stderr fails.
+  The questions of F1–F8 (`quiz.txt`) and of the assessment F9 are in `tools/gen_trackF.py`. F9's tasks are the comments of the scripts, and its practice files are `F9_FILES` in `trackf_data.py`.
   Scripts must work in both PowerShell 5.1 and 7: `Export-Csv -NoTypeInformation`, explicit sorting, ASCII data.
 * trackG-sql: learners run queries with `sql.py` (repo root); it and the grader share `grader/sqlrun.py` (runs one query on a fresh in-memory SQLite copy, explains errors).
   The databases come from `grader/trackg_data.py` (seed 0 = the shipped `*.db.sql`: run that file after changing it; other seeds = variants, each checked so that the usual
@@ -70,16 +71,31 @@ Tick its checkboxes and add to its decision log as work lands.
   the failure message turns them into "Worth rereading: G4".
 * course2-networks: questions, made-up command output and the assessment come from the solutions repo's `tools/gen_course2.py`. Its `practice_server.py` (127.0.0.1:8080, for 2e and 2f) is
   tested in `tests/test_practice_server.py`; keep it bound to 127.0.0.1. Use documentation addresses (192.0.2.x, 198.51.100.x, 203.0.113.x) and example names only.
+* course3-securityFoundations: questions, logs, messages, hashes and the assessment come from the solutions repo's `tools/gen_course3.py`, which imports the course's own `crypto_lab.py` (tested in `tests/test_crypto_lab.py`).
+  The three `report-*.txt` files have no end-of-line character, so their hashes are the same on every computer: never edit them by hand.
+* course6-git: the exercises happen in practice repositories that aren't in this repo. `git_lab.py` makes them in `git-practice/`, next to the course folder (`MILO_GIT_PRACTICE` overrides it), checks them, and gives a code for `answers.txt`.
+  Names and dates are fixed, so commit ids are the same everywhere: a change to a lab changes ids in the answers, so rerun the solutions repo's `tools/gen_course6.py`, which reads them from the labs. `tests/test_git_lab.py` solves every lab with the
+  commands from the lessons, on Linux and Windows. 6i's `whoami.txt` and 6k's `my_key.pub` are the learner's own; the solutions repo has the owner's.
+* course7-practicalSecurity: questions, logs, mails, certificates and the assessment come from the solutions repo's `tools/gen_course7.py`, which counts the answers in the logs it makes. `desk.py` (offline: it never opens a link) and
+  the practice files are tested in `tests/test_desk.py`. The files in `7e_did_it_change/website/` are the exercise: their hashes must stay the same, so never edit them by hand. Lesson pictures use other examples than the exercise, so they don't give the answers away.
+* course8-linux: the exercises happen in the learner's Ubuntu (WSL). `linux_lab.py` makes them in `~/linux-practice` (`MILO_LINUX_PRACTICE` overrides it), checks them, and gives a code for `answers.txt`. It never uses sudo. Its logs come from a fixed seed:
+  after a change, rerun the solutions repo's `tools/gen_course8.py`, which counts the answers in them. `tests/test_linux_lab.py` solves every lab with the commands from the lessons. The labs that change the computer (8e, 8f, 8i, 8j, 8l) only run with
+  `MILO_LINUX_ROOT_LABS=1`, in CI or a throwaway container, never on somebody's PC. In `answers.txt`, `|` separates accepted answers, so an accepted command can't have a pipe in it.
+* trackE-crypto (by-hand part, E1–E11): questions, practice files and the assessment come from the solutions repo's `tools/gen_trackE.py`, which calculates every answer with the track's own workbench `by_hand.py`
+  (tested in `tests/test_by_hand.py`, which also checks the numbers and pictures in the lessons). The Python part (cryptopals, TLS) will be later items that require course5.
 * Before the learner knows Python (course0, course1), lessons use plain-text `answers.txt` files (`key: value` lines, questions as
   `#` comments) graded by `check_answers(rel)`. The reference may list alternatives as `a | b` and add `#hint key: text` lines, which
   the failure message shows. `read_text_any` reads UTF-16 too (Windows PowerShell 5's `>`). These files are generated into both repos
-  by the solutions repo's `tools/gen_course01.py`; edit questions there, not by hand. Never put the literal word FILLMEIN in a
+  by the solutions repo's `tools/gen_course01.py` (also the assessments 0g and 1h, their practice PC and offices); edit questions there, not by hand. Never put the literal word FILLMEIN in a
   comment of a file the grader checks: `has_fillmein` would report a finished-but-wrong lesson as TODO instead of FAIL.
 * `grader/progress.py` prints the "YOUR PROGRESS" map after a full run (only when every curriculum.toml item was graded) and
   prefixes a FAIL with "tip: do X first" when its `requires` aren't done. It reads `curriculum.toml` next to the grader.
 * `check.py` (repo root) is how learners run the grader: `py check.py 0a` = `pytest --item=0a` (exact item ID, or a course
   like `course0`/`trackA`; write `--item=` with `=`, since with a space pytest takes the value for a path before conftest loads).
   Lesson docs say `py check.py 0a`, not `-k`, which matches substrings.
+* `py check.py 0b --hint` (`grader/hints.py`): hints in four layers for lessons with question files: the `#hint` line, the part of the page that it names, fewer choices or first letters, and the answer
+  after typing yes. Nothing extra is written per lesson, so keep "The idea" in numbered parts and let `#hint` name the part. Assessments (`*_a.txt` / `*_b.txt`) stop after layer 2. Use is kept under `hints`
+  in the state file, costs no XP, and shows in `review.py --status` and `feedback.py --export`. The same module prints the WHAT NOW block after a FAIL. `tests/test_hints.py` tries every question in the course.
 * `conftest.py` labels a failure's Details as `SETUP:` (a package in requirements.txt is missing, or no solutions repo) or
   `SYNTAX:` (one of the item's .py `files` doesn't compile; also gcc's "does not compile"), before the TODO/FAIL decision.
 * `run_py` deletes any file a reference program creates in the solutions checkout, and the whole-tree check only looks at files
@@ -87,12 +103,16 @@ Tick its checkboxes and add to its decision log as work lands.
 * `review.py` (repo root) is the learner's daily spaced review; the logic is in `grader/recall.py`. It parses the "## Remember?" sections, so keep their
   format (`1. From 0b: question` + an indented `<details><summary>Answer</summary>...</details>`), and add questions at the end: ids are `<lesson>#<number>`.
   conftest records passed lessons in the learner's `.milo/state.json` (gitignored; never in CI or strict mode).
+* `feedback.py` (repo root) asks six optional questions about a lesson and saves them under `feedback` in the same state file; `--export` prints them for the mentor. The grader suggests it when a
+  lesson first passes. The repo is public: never commit raw feedback, only the actionable blockers, in `docs/revamp/PILOT-LOG.md`.
 * XP, levels, badges and the skill tree: `grader/game.py`, with the rules in `achievements.toml` and an optional `xp` per item in `curriculum.toml`. They are calculated from
   passed lessons and reviews, never stored. Shown after every grader run, by `review.py`, and on the "My answers" page. No streaks, no speed rewards, nothing is ever lost.
 * `--report=FILE` (`grader/report.py`) writes the learner's XP, badges, skill tree and answered questions as an HTML page. `check_answers` / `check_quiz` fill `helpers.GRADED`, so a new
   question file shows up by itself; the question text is the comment block directly above each answer. It never shows the right answer.
   `autograder.yml` uploads it as a run artifact, and in forks the `publish-answers` job puts it in the `my-answers` release.
-* `tests/` tests the course's own tools (`python3 -m pytest tests`; CI: `.github/workflows/tools.yml`, on Linux and Windows). Learners' runs don't collect it.
+* "## More examples" in a lesson page: worked examples between the demo and the exercise. `tests/test_more_examples.py` runs their code and compares it with the `text` block under it (format: `docs/LESSON-TEMPLATE.md`). Tests that read a page's demo use
+  `without_more_examples(page)`. 0a–0c, the assessments and course10's 10a and 10e don't have the section.
+* `tests/` tests the course's own tools (`python3 -m pytest tests`; CI: `.github/workflows/tools.yml`, on Linux and Windows; its `powershell-5` job also grades trackF with Windows PowerShell 5.1). Learners' runs don't collect it.
 * `scripts/check_setup.py` is the learner's setup check (stdlib only): one line per tool with what it's for and the next step.
 * A folder containing `BUILD-HERE.md` is one the learner builds themselves (e.g. 1d). The whole-tree check in `conftest.py` skips it,
   because the reference holds the finished result that a fresh skeleton can't have yet.
@@ -113,14 +133,38 @@ Tick its checkboxes and add to its decision log as work lands.
   so re-running is cheap; `--reinstall` / `-Reinstall` forces everything.
 * trackA-architecture (old course2): `grader/lc3.py` is an LC-3 assembler + simulator (also a learner CLI). `grader/logisim.py` runs
   Logisim-evolution headless (`--tty table`; jar from `$LOGISIM_JAR` or `~/.milo/logisim-evolution.jar`) and compares
-  truth tables by pin label. trackA `.circ` skeletons + references are generated by the solutions repo's `tools/gen_circuits.py`.
+  truth tables by pin label. The quizzes and the assessment (A2m) come from the solutions repo's `tools/gen_trackA.py`. `tests/test_lc3_demos.py` runs each lesson's `demo.asm` and checks what the page promises.
+  A lesson's folder has no `A` (`2a_gates` is A2a): find its page with `recall.lesson_page`. trackA `.circ` skeletons + references are generated by the solutions repo's `tools/gen_circuits.py`.
+* trackB-C: the quizzes and the assessment (B3g) come from the solutions repo's `tools/gen_trackB.py`; the C files are written by hand. `tests/test_c_demos.py` compiles each `demo.c` and checks what the page promises.
+  Learners check this track in Ubuntu (WSL), so its pages say `python check.py B3a`, not `py`. `.gitignore` hides their compiled programs: files without a dot in the lesson folders.
+* trackC-dataStructures: the quizzes and the assessment (C6i) come from the solutions repo's `tools/gen_trackC.py`; the code is written by hand. The grader counts reads and writes by swapping in counting versions of the given classes (`Node`, `FixedArray`, `CountingList`), so their attribute names must stay. Learner code runs inside `watch(...)`: a crash or an endless loop becomes one line with its line number.
+  After changing the grader, run `python tools/prove_trackC.py <course repo>` in the solutions repo: 79 wrong solutions, each with one mistake (also each planted bug of C6i alone), must all be caught. `tests/test_ds_demos.py` compares each lesson's printed output with its `demo.py`, and `tournament.py` with the grader's bots.
+* Exam objectives: `certifications.toml` has the ids of three exams with labels in our own words (never paste the official text: it's copyrighted) and which ones we chose; each item in `curriculum.toml` has
+  `certs = ["net 1.7 IP"]` (kinds: I introduction, P practice, R recall, A assessment; `[]` = looked at, not mapped). Mark only what the lesson really does. `scripts/check_curriculum.py` checks them, and warns about a chosen
+  objective without a lesson; `scripts/cert_report.py` shows the coverage. A new item needs the field, except in the `PENDING` courses in `cert_report.py`: delete an id there when its course has markers. When the chosen numbers change, change `guide/CERTIFICATIONS.md` too.
+* State file `.milo/state.json` (format in the docstring of `grader/recall.py`): a `schema` number, upgraded on load through `UPGRADES`; the first save after an upgrade keeps the old file as `state-schemaN.json`. A renamed lesson gets `was = ["old id"]` in `curriculum.toml`, and its history follows. `concepts.toml` is generated from `docs/CONCEPT-MAP.md` by `python3 scripts/check_lists.py --write`; the same script without `--write` checks it, `courses/README.md`, the course READMEs and the side quests (`[[quest]]` in `achievements.toml`) against `curriculum.toml`. `grader/skills.py` calculates the level per idea, `grader/lab.py` picks the questions for `review.py --mixed` and `--checkpoint` (run it to list the usable ones; it leaves out assessments and questions that need their lesson's files or story). `mentor.py` saves sign-offs; every checkpoint in `curriculum.toml` needs a section in `docs/MENTOR-GUIDE.md`.
+* course4-devEnvironment: questions, saved example output (`windows.txt`, `pythons.txt`, `extensions.txt`, `setup-*.txt`), the search folder `office/` and the assessment's quizzes come from the solutions repo's `tools/gen_course4.py`. It runs the programs, and stops at each line of `parcel.py`, to calculate answers. The small `.py` files are written by hand: the broken ones carry a line `# FILLMEIN: delete this line ...`, so an untouched one is TODO, not FAIL. `invoice.py`, `a2_*` and `b2_*` are also graded with another number, so typing in the right total doesn't pass.
+  `4c_.../my_notes` and `4d_.../out` are `BUILD-HERE.md` folders. `tests/test_course4.py` compares the pages, the picture of 4h and the saved setup checks with the real programs and `scripts/check_setup.py`: when you change a line of the setup check, rerun it and update `PURPOSE` in the generator.
+* course5-pythonFromZero, 5a–5k: the quizzes come from the solutions repo's `tools/gen_course5a.py`, which runs the snippets to get the answers. The programs and pages are written by hand. `grader/screen.py` plays a learner's program with typed
+  answers and changed values at the top, and compares what it prints with the reference (not the wording of its questions). `tests/test_course5_demos.py` checks that every ```` ```python ```` block followed by a ```` ```text ```` block really prints that
+  (typed answers stand in a comment `<!-- typed: a | b -->` above it), that the page shows `demo.py` as it is, and that `guided.py` works solved and unsolved.
+* course5-pythonFromZero, 5l to 5x: the quizzes and the assessment come from the solutions repo's `tools/gen_course5b.py`, which runs each "what does this print?" snippet to get its answer. `guided.py` isn't graded: `tests/test_course5_part2.py` checks that the skeleton runs with its gaps, that the solved one says "All done.", and that each `demo.py` prints the first text block of the page's Demo section. The functions of an exercise are called with `call()` in `grader/test_course5_python_b.py`, which explains a printed instead of returned answer.
+* A lesson added to a finished course gets the next free letter (2l, 2m, 3o) and stands where it belongs in `curriculum.toml` and the course's table. Give it `added_after = "<the course's assessment>"`: `game.required_items` then doesn't count it for
+  who already passed that assessment, so no badge disappears and no course closes. Don't put it in the assessment's `requires`. 2m's answers are calculated in the solutions repo's `tools/gen_course2.py` (`HOTEL`), with `ipaddress`.
+* trackE-crypto, Python part (E12-E21, requires course5): quizzes, practice data, pictures and E21's questions come from the solutions repo's `tools/gen_trackE_python.py` (its `--certs` makes new certificates for E20; needs openssl 3.4+ and is almost never needed). The exercises are written by hand.
+  `aes_block.py` (checked against the NIST examples) and `toolbox.py` are given, and are the same in both repos. The grader calls the functions of each `exercise.py` with other data than the shipped files. `tests/test_trackE_python_demos.py` checks that every line in a page's `text` blocks is really printed by its `demo.py`.
+  `E20_tls/certs/practice-key.pem` is public on purpose. Attacks only ever run against the lesson's own programs, and servers only on 127.0.0.1.
+* course10-capstone: everything in `case-a/`, `case-b/`, the questions, tables and report templates come from the solutions repo's `tools/gen_course10.py`, also the model reports. It plants a story in the logs (fixed seed), reads the logs again like a learner, and checks that both agree. Never edit the evidence by hand: hashes are in `manifest.csv`, and the grader compares it byte by byte with the solutions repo.
+  Pages must not name what only the evidence shows (`tests/test_capstone.py` checks some of it, and about 30 typical mistakes). Marking is in `docs/CAPSTONE-MARKING.md`, without findings.
+* course9-dataAutomation: quizzes, 9m's case, the data of 9m, 9n and 9o and the assessment come from the solutions repo's `tools/gen_course9.py` (it runs 9m's reference to get the answers of `case.txt`); the data of 9a-9l from `tools/gen_course9_data.py`. `guided.py` files check themselves and aren't graded. `tests/test_data_demos.py` runs every demo and compares it with the ```text blocks of its page (so use ```text there only for real output), and checks every solved `guided.py`. 9n's grader runs `report.py` in a copy of its folder and reads `report.md` by its headings.
+* trackD-webSecurity: the quizzes, the triage of D10 and the assessment (D11) come from the solutions repo's `tools/gen_trackD.py`; the apps are written by hand. `web_lab.py` (course repo only) is the learner's workbench: a server that must stay bound to 127.0.0.1, and `Browser`, a tiny test client that the grader uses, so no test opens a port. Attacks are graded on the reference copy of `vulnerable.py` (keep it the same in both repos); `fixed.py` gets honest requests and several variants of each attack, compared with the reference. Pages are compared by tags and visible text, so another way of escaping is fine. `tests/test_web_lab.py` tests the workbench, the demos, and that D11 ships with its holes.
 
 ## Adding a course item
 1. Skeleton in `courses/courseN-name/<id>_<slug>/` (or `courses/trackX-name/` for a later track) with a docstring/comment spec,
    light hints, and `FILLMEIN`. New core-path lessons follow the roadmap's lesson template.
 2. The solved file at the same path in the solutions repo.
 3. Tests in `grader/test_courseN_*.py` / `grader/test_trackX_*.py` with the `item` marker; write a clear assertion message, because it becomes the hint.
-   Item IDs: `2g` in a core course, `A2g` in a track, `p1e` in a parked `course9NN` course.
+   Item IDs: `2g` in a core course, `A2g` in a track.
 4. Add the item to `curriculum.toml` and to `courses/README.md` (and the course's own README). Push both repos and check that the solutions CI is green.
 
 Learners merge upstream into their forks (`guide/GETTING-UPDATES.md`), so avoid merge conflicts for them:

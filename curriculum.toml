@@ -5,7 +5,7 @@
 # `py scripts/check_curriculum.py` checks it against the grader's item markers and the course folders; the solutions CI runs it.
 #
 # Fields
-#   [[course]]   id        short id used in `requires` (course0, course900, trackA, ...)
+#   [[course]]   id        short id used in `requires` (course0, trackA, ...)
 #                folder    folder under courses/
 #                group     "core" (the beginner path, in file order) | "parked" (course9NN, being split up) | "track" (optional, later)
 #                status    "planned" (not written yet) | "ready" (graded)
@@ -17,10 +17,22 @@
 #                    minutes   [typical min, typical max] (optional until the lesson is written to the template)
 #                    xp        points for passing it (optional; default: the longest `minutes`, or 30). See achievements.toml
 #                              0 for a finished example that passes untouched, so a new learner doesn't start with points
+#                    was       older ids of this lesson (a parked item that moved here), so progress saved under them still counts
 #                    optional  true for extras that never block later lessons (default false)
+#                    added_after  for a lesson that was added to a finished course: the id of the course's assessment. Who already passed that
+#                              keeps the course as finished (badge, skill tree), and the progress map still offers the new lesson
 #                    recalls   the earlier items this lesson's "Remember?" questions bring back (spaced recall; see CLAUDE.md).
 #                              Required for every item with `minutes` (= written to the lesson template), except a path's
 #                              very first lesson. Each must come earlier: reachable through `requires`.
+#                    certs     exam objectives (certifications.toml) that this lesson gives, each as "exam objective kinds": "net 1.7 IP".
+#                              The kinds, in this order and each once:
+#                                I introduction  the page teaches the idea
+#                                P practice      a graded task uses it on something: a log, a setting, a case (not only "what is X?")
+#                                R recall        a "Remember?" question brings it back (so one of its `recalls` has I or P for it)
+#                                A assessment    a course assessment asks for it (only in assessments)
+#                              Mark only what the lesson really does, also if that's a small part of the objective.
+#                              certs = [] means: looked at, and it belongs to no objective. That's a fine answer.
+#                              See the result with `py scripts/cert_report.py`.
 
 schema = 1
 
@@ -39,7 +51,11 @@ title = "After networking"
 
 [[checkpoint]]
 id = "first-programming"
-title = "After the first programming module (exact lesson set when course5 is written)"
+title = "After the first programming module (5x)"
+
+[[checkpoint]]
+id = "security-foundations"
+title = "After security foundations"
 
 [[checkpoint]]
 id = "git"
@@ -47,7 +63,7 @@ title = "After Git"
 
 [[checkpoint]]
 id = "first-security-project"
-title = "After the first practical security project (exact lesson set when course7 is written)"
+title = "After the first practical security project (7k)"
 
 # ---------------------------------------------------------------- the beginner path
 
@@ -63,6 +79,7 @@ requires = []
   id = "0a"
   title = "What an operating system does"
   minutes = [20, 30]
+  certs = []
 
   [[course.item]]
   id = "0b"
@@ -70,6 +87,7 @@ requires = []
   requires = ["0a"]
   minutes = [20, 30]
   recalls = ["0a"]
+  certs = ["sec 2.3 IP"]
 
   [[course.item]]
   id = "0c"
@@ -77,6 +95,7 @@ requires = []
   requires = ["0b"]
   minutes = [15, 25]
   recalls = ["0b", "0a"]
+  certs = ["sec 2.3 IR"]
 
   [[course.item]]
   id = "0d"
@@ -84,6 +103,7 @@ requires = []
   requires = ["0c"]
   minutes = [20, 30]
   recalls = ["0c", "0b"]
+  certs = ["sec 2.3 R", "sec 2.5 IP"]
 
   [[course.item]]
   id = "0e"
@@ -91,6 +111,7 @@ requires = []
   requires = ["0d"]
   minutes = [15, 25]
   recalls = ["0d", "0b"]
+  certs = ["sec 1.1 IP", "sec 2.3 R", "sec 4.5 I", "cc 3.2 IP"]
 
   [[course.item]]
   id = "0f"
@@ -98,6 +119,15 @@ requires = []
   requires = ["0e"]
   minutes = [25, 40]
   recalls = ["0e", "0c"]
+  certs = ["sec 1.1 R", "cc 3.2 R"]
+
+  [[course.item]]
+  id = "0g"
+  title = "The assessment"
+  requires = ["0f"]
+  minutes = [30, 50]
+  recalls = ["0f", "0d", "0b"]
+  certs = ["sec 1.1 A", "sec 2.3 RA", "sec 2.5 RA", "cc 3.2 A"]
 
 [[course]]
 id = "course1"
@@ -113,6 +143,7 @@ checkpoint_after = "terminal"
   title = "Meet the terminal"
   minutes = [20, 30]
   recalls = ["0f", "0d"]
+  certs = []
 
   [[course.item]]
   id = "1b"
@@ -120,6 +151,7 @@ checkpoint_after = "terminal"
   requires = ["1a"]
   minutes = [25, 40]
   recalls = ["1a", "0b"]
+  certs = []
 
   [[course.item]]
   id = "1c"
@@ -127,6 +159,7 @@ checkpoint_after = "terminal"
   requires = ["1b"]
   minutes = [20, 35]
   recalls = ["1b", "0e"]
+  certs = []
 
   [[course.item]]
   id = "1d"
@@ -134,6 +167,7 @@ checkpoint_after = "terminal"
   requires = ["1c"]
   minutes = [25, 40]
   recalls = ["1c", "1a"]
+  certs = []
 
   [[course.item]]
   id = "1e"
@@ -141,6 +175,7 @@ checkpoint_after = "terminal"
   requires = ["1d"]
   minutes = [20, 30]
   recalls = ["1d", "0f"]
+  certs = []
 
   [[course.item]]
   id = "1f"
@@ -148,6 +183,7 @@ checkpoint_after = "terminal"
   requires = ["1e"]
   minutes = [20, 30]
   recalls = ["1e", "1c"]
+  certs = []
 
   [[course.item]]
   id = "1g"
@@ -155,6 +191,15 @@ checkpoint_after = "terminal"
   requires = ["1f"]
   minutes = [15, 25]
   recalls = ["1f", "0a"]
+  certs = []
+
+  [[course.item]]
+  id = "1h"
+  title = "The assessment"
+  requires = ["1g"]
+  minutes = [40, 60]
+  recalls = ["1g", "1c", "0e"]
+  certs = ["sec 1.1 R", "cc 3.2 R"]
 
 [[course]]
 id = "course2"
@@ -170,6 +215,7 @@ checkpoint_after = "networking"
   title = "What a network is"
   minutes = [20, 30]
   recalls = ["0c", "1a"]
+  certs = ["net 1.2 I", "cc 4.1 I"]
 
   [[course.item]]
   id = "2b"
@@ -177,6 +223,7 @@ checkpoint_after = "networking"
   requires = ["2a"]
   minutes = [25, 40]
   recalls = ["2a", "1a", "0d"]
+  certs = ["net 1.2 R", "net 1.7 IP", "net 2.1 I", "net 5.5 P", "cc 4.1 IPR"]
 
   [[course.item]]
   id = "2c"
@@ -184,6 +231,7 @@ checkpoint_after = "networking"
   requires = ["2b"]
   minutes = [25, 40]
   recalls = ["2b", "2a", "1c"]
+  certs = ["net 1.2 R", "net 1.7 IPR", "net 3.4 IP", "net 4.1 I", "net 5.3 IP", "sec 3.2 I", "sec 4.1 I", "cc 4.1 IPR", "cc 4.2 I"]
 
   [[course.item]]
   id = "2d"
@@ -191,6 +239,7 @@ checkpoint_after = "networking"
   requires = ["2c"]
   minutes = [25, 40]
   recalls = ["2c", "2b", "0b"]
+  certs = ["net 1.7 R", "net 3.4 IP", "net 5.5 IP", "sec 2.3 IPR", "cc 4.1 R"]
 
   [[course.item]]
   id = "2e"
@@ -198,6 +247,7 @@ checkpoint_after = "networking"
   requires = ["2d"]
   minutes = [30, 45]
   recalls = ["2d", "2b", "0d"]
+  certs = ["net 1.4 IP", "net 1.7 R", "net 3.4 R", "net 5.5 IPR", "sec 2.4 I", "cc 4.1 IR"]
 
   [[course.item]]
   id = "2f"
@@ -205,6 +255,7 @@ checkpoint_after = "networking"
   requires = ["2e"]
   minutes = [40, 60]
   recalls = ["2e", "2d", "1e"]
+  certs = ["net 1.4 IPR", "net 3.4 R", "cc 4.1 R"]
 
   [[course.item]]
   id = "2g"
@@ -212,6 +263,7 @@ checkpoint_after = "networking"
   requires = ["2f"]
   minutes = [25, 35]
   recalls = ["2f", "2d", "0e"]
+  certs = ["net 1.4 I", "net 4.1 IP", "net 4.2 I", "sec 1.1 R", "sec 1.3 IP", "sec 2.3 R", "cc 3.2 R", "cc 5.1 I"]
 
   [[course.item]]
   id = "2h"
@@ -219,6 +271,25 @@ checkpoint_after = "networking"
   requires = ["2g"]
   minutes = [25, 35]
   recalls = ["2g", "2e", "2c"]
+  certs = ["net 1.2 I", "net 1.7 R", "net 4.1 R", "net 4.3 IP", "sec 1.3 R", "sec 2.4 R", "sec 3.2 I", "sec 4.1 IP", "cc 4.1 IPR"]
+
+  [[course.item]]
+  id = "2l"
+  title = "Wi-Fi at home and at work"
+  requires = ["2h"]
+  added_after = "2k"
+  minutes = [25, 40]
+  recalls = ["2h", "2c", "0e"]
+  certs = ["net 2.3 IP", "net 4.1 I", "net 4.2 I", "net 4.3 PR", "sec 2.3 IP", "sec 4.1 IPR", "cc 4.1 IR", "cc 4.2 IP"]
+
+  [[course.item]]
+  id = "2m"
+  title = "Cutting a network into pieces"
+  requires = ["2l"]
+  added_after = "2k"
+  minutes = [30, 45]
+  recalls = ["2l", "2c", "0e"]
+  certs = ["net 1.7 IPR", "net 4.3 I", "sec 1.1 R", "sec 3.2 I", "cc 3.2 R", "cc 4.2 IPR"]
 
   [[course.item]]
   id = "2i"
@@ -226,6 +297,7 @@ checkpoint_after = "networking"
   requires = ["2h"]
   minutes = [20, 35]
   recalls = ["2h", "2f", "2c"]
+  certs = ["net 1.4 IP", "net 3.4 R", "net 4.3 R", "net 5.4 IP", "sec 4.1 R", "cc 4.1 R"]
 
   [[course.item]]
   id = "2j"
@@ -233,6 +305,7 @@ checkpoint_after = "networking"
   requires = ["2i"]
   minutes = [45, 75]
   recalls = ["2i", "2e", "0f"]
+  certs = ["net 3.4 P", "net 5.1 IP", "net 5.3 IP", "net 5.5 IPR"]
 
   [[course.item]]
   id = "2k"
@@ -240,193 +313,963 @@ checkpoint_after = "networking"
   requires = ["2j"]
   minutes = [45, 75]
   recalls = ["2j", "2g", "2d"]
+  certs = ["net 1.2 A", "net 1.4 A", "net 1.7 A", "net 3.4 A", "net 4.1 RA", "net 4.3 A", "net 5.1 RA", "net 5.3 A", "net 5.5 A", "sec 1.1 A", "sec 1.3 RA", "sec 2.3 RA", "sec 4.1 A", "cc 3.2 A", "cc 4.1 A"]
 
 [[course]]
 id = "course3"
 folder = "course3-securityFoundations"
 title = "Security foundations"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course2"]
+checkpoint_after = "security-foundations"
+
+  [[course.item]]
+  id = "3a"
+  title = "What security protects"
+  minutes = [20, 30]
+  recalls = ["2j", "2g", "0e"]
+  certs = ["net 4.1 IR", "net 5.1 R", "sec 1.1 IPR", "sec 1.3 R", "cc 1.1 IP", "cc 3.2 R"]
+
+  [[course.item]]
+  id = "3b"
+  title = "Threats, weak spots and risk"
+  requires = ["3a"]
+  minutes = [30, 45]
+  recalls = ["3a", "2h", "2e"]
+  certs = ["net 4.1 I", "net 4.3 R", "sec 1.1 R", "sec 2.1 IP", "sec 2.4 R", "sec 4.1 R", "sec 5.2 IP", "cc 1.1 R", "cc 1.2 IP"]
+
+  [[course.item]]
+  id = "3o"
+  title = "Who attacks, and why"
+  requires = ["3b"]
+  added_after = "3n"
+  minutes = [25, 35]
+  recalls = ["3b", "2h", "0e"]
+  certs = ["net 4.3 R", "sec 1.1 R", "sec 2.1 R", "sec 2.2 IP", "sec 4.1 R", "sec 5.2 R", "cc 1.2 R", "cc 3.2 R"]
+
+  [[course.item]]
+  id = "3c"
+  title = "Controls and the attack surface"
+  requires = ["3b"]
+  minutes = [25, 35]
+  recalls = ["3b", "3a", "2e"]
+  certs = ["net 4.3 IP", "net 5.5 R", "sec 1.1 IPR", "sec 2.1 R", "sec 2.4 IP", "sec 4.1 IP", "cc 1.1 R", "cc 1.2 R", "cc 1.4 IP"]
+
+  [[course.item]]
+  id = "3d"
+  title = "Least privilege and layers"
+  requires = ["3c"]
+  minutes = [25, 35]
+  recalls = ["3c", "0e", "2c"]
+  certs = ["net 4.1 R", "sec 1.1 IPR", "sec 4.5 IP", "cc 1.4 R", "cc 3.1 IP", "cc 3.2 IPR", "cc 4.2 IR"]
+
+  [[course.item]]
+  id = "3e"
+  title = "Who are you, and what may you do?"
+  requires = ["3d"]
+  minutes = [25, 35]
+  recalls = ["3d", "2f", "3a"]
+  certs = ["net 4.1 I", "sec 1.1 IR", "sec 4.5 IPR", "cc 1.1 IPR", "cc 3.1 PR", "cc 3.2 IP"]
+
+  [[course.item]]
+  id = "3f"
+  title = "Encoding, hashing and encryption"
+  requires = ["3e"]
+  minutes = [40, 60]
+  recalls = ["3e", "2g", "0b"]
+  certs = ["net 4.1 R", "sec 1.3 IPR", "sec 2.3 R", "sec 4.5 R", "cc 1.1 R", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "3g"
+  title = "Passwords and MFA"
+  requires = ["3f"]
+  minutes = [30, 45]
+  recalls = ["3f", "3d", "0e"]
+  certs = ["net 4.1 I", "sec 1.1 R", "sec 1.3 IR", "sec 4.5 IP", "cc 2.3 IP", "cc 4.2 R", "cc 5.1 R"]
+
+  [[course.item]]
+  id = "3h"
+  title = "Phishing and social engineering"
+  requires = ["3g"]
+  minutes = [30, 45]
+  recalls = ["3g", "2d", "0b"]
+  certs = ["net 4.2 I", "sec 2.3 IPR", "sec 2.5 IP", "sec 4.5 R", "cc 2.3 IPR"]
+
+  [[course.item]]
+  id = "3i"
+  title = "Updates and backups"
+  requires = ["3h"]
+  minutes = [25, 35]
+  recalls = ["3h", "3c", "3a"]
+  certs = ["sec 1.1 R", "sec 2.3 R", "sec 2.4 I", "sec 3.4 IP", "sec 4.3 IP", "cc 1.1 R", "cc 1.4 R", "cc 2.2 I", "cc 2.3 R", "cc 5.4 I"]
+
+  [[course.item]]
+  id = "3j"
+  title = "Logs: what happened?"
+  requires = ["3i"]
+  minutes = [30, 45]
+  recalls = ["3i", "3e", "2b"]
+  certs = ["net 1.7 R", "sec 2.5 IP", "sec 3.4 R", "sec 4.4 I", "sec 4.5 R", "sec 4.8 IP", "cc 1.1 R", "cc 2.2 R", "cc 4.1 R", "cc 5.2 IP"]
+
+  [[course.item]]
+  id = "3k"
+  title = "When it goes wrong: incident response"
+  requires = ["3j"]
+  minutes = [30, 45]
+  recalls = ["3j", "3h", "0f"]
+  certs = ["sec 2.3 R", "sec 4.7 IP", "sec 4.8 R", "cc 2.3 R", "cc 5.2 R", "cc 5.3 IP"]
+
+  [[course.item]]
+  id = "3l"
+  title = "The law and the rules"
+  requires = ["3k"]
+  minutes = [20, 30]
+  recalls = ["3k", "3d", "2e"]
+  certs = ["sec 1.1 R", "sec 4.3 I", "sec 4.7 R", "sec 5.3 IP", "cc 1.3 I", "cc 1.5 IP", "cc 3.2 R", "cc 5.3 R"]
+
+  [[course.item]]
+  id = "3m"
+  title = "Project: a security review"
+  requires = ["3l"]
+  minutes = [60, 90]
+  recalls = ["3l", "3b", "2j"]
+  certs = ["net 5.1 R", "sec 1.1 P", "sec 2.4 P", "sec 2.5 P", "sec 3.4 P", "sec 4.5 P", "sec 4.7 P", "sec 4.8 P", "sec 5.2 PR", "sec 5.3 R", "cc 1.1 P", "cc 1.2 PR", "cc 1.5 R", "cc 3.2 P", "cc 5.2 P", "cc 5.3 P"]
+
+  [[course.item]]
+  id = "3n"
+  title = "The assessment"
+  requires = ["3m"]
+  minutes = [45, 75]
+  recalls = ["3m", "3f", "3c"]
+  certs = ["net 3.4 A", "sec 1.1 A", "sec 1.3 RA", "sec 2.1 A", "sec 2.3 A", "sec 2.4 RA", "sec 2.5 A", "sec 3.4 A", "sec 4.5 A", "sec 4.7 A", "sec 4.8 A", "sec 5.2 RA", "sec 5.3 A", "cc 1.1 A", "cc 1.2 RA", "cc 1.4 A", "cc 1.5 A", "cc 2.3 A", "cc 3.2 A", "cc 5.1 RA", "cc 5.2 A", "cc 5.3 A"]
 
 [[course]]
 id = "course4"
 folder = "course4-devEnvironment"
 title = "Editor and development environment"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course3"]
+
+  [[course.item]]
+  id = "4a"
+  title = "Source code: a program is a text file"
+  minutes = [25, 40]
+  recalls = ["3i", "1e", "0a"]
+  certs = []
+
+  [[course.item]]
+  id = "4b"
+  title = "VS Code: open the folder, find your way"
+  minutes = [30, 45]
+  recalls = ["4a", "1b", "3g"]
+  requires = ["4a"]
+  certs = []
+
+  [[course.item]]
+  id = "4c"
+  title = "Make, save and find files"
+  minutes = [35, 50]
+  recalls = ["4b", "0b", "3j"]
+  requires = ["4b"]
+  certs = []
+
+  [[course.item]]
+  id = "4d"
+  title = "Run a program from the editor"
+  minutes = [35, 50]
+  recalls = ["4c", "1e", "1a"]
+  requires = ["4c"]
+  certs = []
+
+  [[course.item]]
+  id = "4e"
+  title = "Interpreters and extensions"
+  minutes = [35, 50]
+  recalls = ["4d", "0e", "1f"]
+  requires = ["4d"]
+  certs = []
+
+  [[course.item]]
+  id = "4f"
+  title = "Is everything set up?"
+  minutes = [35, 50]
+  recalls = ["4e", "4b", "0c"]
+  requires = ["4e"]
+  certs = []
+
+  [[course.item]]
+  id = "4g"
+  title = "Reading Python's error messages"
+  minutes = [50, 80]
+  recalls = ["4f", "4d", "0f"]
+  requires = ["4f"]
+  certs = []
+
+  [[course.item]]
+  id = "4h"
+  title = "A first look at the debugger"
+  minutes = [40, 60]
+  recalls = ["4g", "4c", "2j"]
+  requires = ["4g"]
+  certs = []
+
+  [[course.item]]
+  id = "4i"
+  title = "The assessment"
+  minutes = [60, 90]
+  recalls = ["4h", "4f", "1c"]
+  requires = ["4h"]
+  certs = []
 
 [[course]]
 id = "course5"
 folder = "course5-pythonFromZero"
 title = "Programming from zero (Python)"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course4"]
 checkpoint_after = "first-programming"
+
+  [[course.item]]
+  id = "5a"
+  title = "print"
+  minutes = [25, 40]
+  recalls = ["4g", "4a", "1e"]
+  certs = []
+
+  [[course.item]]
+  id = "5b"
+  title = "Numbers and text"
+  requires = ["5a"]
+  was = ["p1a"]
+  minutes = [35, 60]
+  recalls = ["5a", "1a"]
+  certs = []
+
+  [[course.item]]
+  id = "5c"
+  title = "Variables"
+  requires = ["5b"]
+  minutes = [30, 45]
+  recalls = ["5b", "5a", "3j"]
+  certs = []
+
+  [[course.item]]
+  id = "5d"
+  title = "Operators"
+  requires = ["5c"]
+  minutes = [30, 50]
+  recalls = ["5c", "5b", "2e"]
+  certs = []
+
+  [[course.item]]
+  id = "5e"
+  title = "input"
+  requires = ["5d"]
+  minutes = [30, 45]
+  recalls = ["5d", "5b", "0f"]
+  certs = []
+
+  [[course.item]]
+  id = "5f"
+  title = "Text into numbers"
+  requires = ["5e"]
+  was = ["p1c"]
+  minutes = [35, 55]
+  recalls = ["5e", "5c", "3f"]
+  certs = []
+
+  [[course.item]]
+  id = "5g"
+  title = "Comparisons, True and False"
+  requires = ["5f"]
+  minutes = [30, 45]
+  recalls = ["5f", "5d", "3g"]
+  certs = []
+
+  [[course.item]]
+  id = "5h"
+  title = "if, elif, else"
+  requires = ["5g"]
+  minutes = [35, 60]
+  recalls = ["5g", "5e", "2h"]
+  certs = []
+
+  [[course.item]]
+  id = "5i"
+  title = "Lists"
+  requires = ["5h"]
+  minutes = [35, 60]
+  recalls = ["5h", "5e", "2e"]
+  certs = []
+
+  [[course.item]]
+  id = "5j"
+  title = "for loops"
+  requires = ["5i"]
+  minutes = [40, 65]
+  recalls = ["5i", "5g", "3j"]
+  certs = []
+
+  [[course.item]]
+  id = "5k"
+  title = "while loops"
+  requires = ["5j"]
+  minutes = [35, 60]
+  recalls = ["5j", "5h", "1a"]
+  certs = []
+
+  [[course.item]]
+  id = "5l"
+  title = "Functions"
+  minutes = [35, 55]
+  recalls = ["5k", "5j", "1a"]
+  requires = ["5k"]
+  certs = []
+
+  [[course.item]]
+  id = "5m"
+  title = "Parameters and return values"
+  minutes = [45, 70]
+  recalls = ["5l", "5h", "1a"]
+  requires = ["5l"]
+  certs = []
+
+  [[course.item]]
+  id = "5n"
+  title = "Dictionaries"
+  minutes = [45, 70]
+  recalls = ["5m", "5i", "2d"]
+  requires = ["5m"]
+  certs = []
+
+  [[course.item]]
+  id = "5o"
+  title = "Tuples and sets"
+  minutes = [40, 60]
+  recalls = ["5n", "5j", "2h"]
+  requires = ["5n"]
+  certs = []
+
+  [[course.item]]
+  id = "5p"
+  title = "Errors and exceptions (milestones: data types, addition)"
+  minutes = [90, 150]
+  recalls = ["5o", "5f", "0f"]
+  requires = ["5o"]
+  was = ["p1b", "p1e"]
+  certs = []
+
+  [[course.item]]
+  id = "5q"
+  title = "Imports and modules"
+  minutes = [45, 70]
+  recalls = ["5p", "5l", "0c"]
+  requires = ["5p"]
+  certs = []
+
+  [[course.item]]
+  id = "5r"
+  title = "Reading and writing files"
+  minutes = [45, 70]
+  recalls = ["5q", "5j", "1c"]
+  requires = ["5q"]
+  certs = []
+
+  [[course.item]]
+  id = "5s"
+  title = "A big problem in small functions"
+  minutes = [60, 100]
+  recalls = ["5r", "5n", "3j"]
+  requires = ["5r"]
+  certs = []
+
+  [[course.item]]
+  id = "5t"
+  title = "Debugging a small program"
+  minutes = [60, 100]
+  recalls = ["5s", "5k", "4h"]
+  requires = ["5s"]
+  was = ["p1d"]
+  certs = []
+
+  [[course.item]]
+  id = "5u"
+  title = "Milestone: the slot machine"
+  minutes = [60, 100]
+  recalls = ["5q", "5o", "1f"]
+  requires = ["5t"]
+  was = ["p1f"]
+  certs = []
+
+  [[course.item]]
+  id = "5v"
+  title = "Milestone: a window with two buttons (tkinter)"
+  minutes = [30, 50]
+  recalls = ["5u", "5m", "0d"]
+  requires = ["5u"]
+  optional = true
+  was = ["p1g"]
+  certs = []
+
+  [[course.item]]
+  id = "5w"
+  title = "Milestone: a calculator with a window (tkinter)"
+  minutes = [60, 100]
+  recalls = ["5v", "5p", "0f"]
+  requires = ["5v"]
+  optional = true
+  was = ["p1h"]
+  certs = []
+
+  [[course.item]]
+  id = "5x"
+  title = "The assessment"
+  minutes = [90, 150]
+  recalls = ["5t", "5n", "3f"]
+  requires = ["5u"]
+  certs = []
 
 [[course]]
 id = "course6"
 folder = "course6-git"
 title = "Git and GitHub"
 group = "core"
-status = "planned"
-requires = ["course5"]
+status = "ready"
+requires = ["course3"]          # needs no Python, so it may run before or next to course4 and course5
 checkpoint_after = "git"
+
+  [[course.item]]
+  id = "6a"
+  title = "Why version control"
+  minutes = [25, 40]
+  recalls = ["1d", "3k", "3f"]
+  certs = ["sec 1.2 I", "sec 1.3 R", "sec 4.7 R", "cc 5.1 R", "cc 5.3 R"]
+
+  [[course.item]]
+  id = "6b"
+  title = "Commits with buttons"
+  requires = ["6a"]
+  minutes = [35, 50]
+  recalls = ["6a", "3i", "0c"]
+  certs = ["sec 3.4 R", "cc 2.2 R"]
+
+  [[course.item]]
+  id = "6c"
+  title = "Commits by typing"
+  requires = ["6b"]
+  minutes = [40, 60]
+  recalls = ["6b", "1b", "1e"]
+  certs = []
+
+  [[course.item]]
+  id = "6d"
+  title = "Reading a diff"
+  requires = ["6c"]
+  minutes = [30, 45]
+  recalls = ["6c", "0f", "3f"]
+  certs = ["sec 1.3 R", "cc 5.1 R"]
+
+  [[course.item]]
+  id = "6e"
+  title = "Undoing things"
+  requires = ["6d"]
+  minutes = [35, 50]
+  recalls = ["6d", "1d", "3k"]
+  certs = ["sec 1.2 I", "sec 4.7 R", "cc 5.3 R"]
+
+  [[course.item]]
+  id = "6f"
+  title = "Branches and merging"
+  requires = ["6e"]
+  minutes = [40, 60]
+  recalls = ["6e", "6c", "3d"]
+  certs = ["sec 1.1 R", "cc 4.2 R"]
+
+  [[course.item]]
+  id = "6g"
+  title = "Merge conflicts"
+  requires = ["6f"]
+  minutes = [35, 50]
+  recalls = ["6f", "6d", "3e"]
+  certs = ["sec 4.5 R", "cc 1.1 R"]
+
+  [[course.item]]
+  id = "6h"
+  title = "Working with a server"
+  requires = ["6g"]
+  minutes = [40, 60]
+  recalls = ["6g", "2a", "3i"]
+  certs = ["sec 3.4 R", "cc 2.2 R"]
+
+  [[course.item]]
+  id = "6i"
+  title = "GitHub: forks and pull requests"
+  requires = ["6h"]
+  minutes = [45, 70]
+  recalls = ["6h", "6g", "3d"]
+  certs = ["sec 1.1 R", "sec 1.2 I", "cc 3.2 R", "cc 5.4 I"]
+
+  [[course.item]]
+  id = "6j"
+  title = "Secrets don't belong in Git"
+  requires = ["6i"]
+  minutes = [35, 50]
+  recalls = ["6i", "6e", "3g"]
+  certs = ["sec 2.4 IP", "sec 4.5 R", "cc 2.3 R"]
+
+  [[course.item]]
+  id = "6k"
+  title = "SSH keys"
+  requires = ["6j"]
+  minutes = [45, 75]
+  recalls = ["6j", "3g", "2g"]
+  certs = ["net 3.5 I", "net 4.1 R", "sec 1.3 IPR", "sec 2.4 R", "sec 4.5 R", "cc 5.1 I"]
+
+  [[course.item]]
+  id = "6l"
+  title = "Project: who changed the payment page?"
+  requires = ["6k"]
+  minutes = [60, 100]
+  recalls = ["6c", "6f", "3k"]
+  certs = ["sec 4.7 PR", "sec 4.8 IP", "cc 5.3 PR"]
+
+  [[course.item]]
+  id = "6m"
+  title = "The assessment"
+  requires = ["6l"]
+  minutes = [60, 100]
+  recalls = ["6l", "6j", "6b"]
+  certs = ["sec 1.3 A", "sec 2.4 RA", "cc 5.1 A"]
 
 [[course]]
 id = "course7"
 folder = "course7-practicalSecurity"
 title = "Practical beginner cybersecurity"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course3"]          # decision 4: may run in parallel with course4-6
 checkpoint_after = "first-security-project"
+
+  [[course.item]]
+  id = "7a"
+  title = "Taking a link apart"
+  minutes = [30, 45]
+  recalls = ["3h", "2d", "2f"]
+  certs = ["sec 2.3 IPR", "cc 2.3 IPR"]
+
+  [[course.item]]
+  id = "7b"
+  title = "What an email doesn't show you"
+  requires = ["7a"]
+  minutes = [35, 50]
+  recalls = ["7a", "3h", "0b"]
+  certs = ["sec 2.3 IPR", "sec 4.1 IP", "cc 2.3 IPR"]
+
+  [[course.item]]
+  id = "7c"
+  title = "How strong is a password?"
+  requires = ["7b"]
+  minutes = [30, 45]
+  recalls = ["7b", "3g", "3a"]
+  certs = ["sec 1.1 R", "sec 2.3 R", "sec 4.5 IPR", "cc 1.1 R", "cc 2.3 IPR"]
+
+  [[course.item]]
+  id = "7d"
+  title = "Reading a certificate"
+  requires = ["7c"]
+  minutes = [25, 40]
+  recalls = ["7c", "2g", "7a"]
+  certs = ["net 4.1 IPR", "sec 1.3 IPR", "sec 2.3 R", "sec 4.5 R", "cc 2.3 R"]
+
+  [[course.item]]
+  id = "7e"
+  title = "Did this file change?"
+  requires = ["7d"]
+  minutes = [35, 50]
+  recalls = ["7d", "3f", "3k"]
+  certs = ["sec 1.3 PR", "sec 2.5 IP", "sec 4.7 R", "sec 4.8 IP", "cc 5.1 PR", "cc 5.2 I", "cc 5.3 R"]
+
+  [[course.item]]
+  id = "7f"
+  title = "Who can open what?"
+  requires = ["7e"]
+  minutes = [35, 50]
+  recalls = ["7e", "3e", "3d"]
+  certs = ["net 4.1 IP", "sec 4.5 IPR", "cc 1.1 PR", "cc 3.1 PR", "cc 3.2 IP"]
+
+  [[course.item]]
+  id = "7g"
+  title = "A week of logins"
+  requires = ["7f"]
+  minutes = [45, 70]
+  recalls = ["7f", "3j", "2b"]
+  certs = ["net 1.7 R", "sec 2.5 IPR", "sec 4.5 R", "sec 4.8 IPR", "cc 4.1 R", "cc 5.2 IPR"]
+
+  [[course.item]]
+  id = "7h"
+  title = "Watching the network"
+  requires = ["7g"]
+  minutes = [40, 60]
+  recalls = ["7g", "2d", "2f"]
+  certs = ["net 3.2 I", "net 3.4 R", "sec 2.5 IPR", "sec 4.4 I", "sec 4.8 P", "cc 5.2 IPR"]
+
+  [[course.item]]
+  id = "7i"
+  title = "Which update first?"
+  requires = ["7h"]
+  minutes = [30, 45]
+  recalls = ["7h", "3i", "3b"]
+  certs = ["net 3.1 I", "sec 2.1 IP", "sec 2.5 R", "sec 4.2 I", "sec 4.3 IPR", "sec 5.2 R", "cc 1.2 R", "cc 5.2 R", "cc 5.4 IP"]
+
+  [[course.item]]
+  id = "7j"
+  title = "One timeline from three clocks"
+  requires = ["7i"]
+  minutes = [35, 50]
+  recalls = ["7i", "3k", "7e"]
+  certs = ["sec 4.3 R", "sec 4.7 IPR", "sec 4.8 IPR", "cc 5.3 PR"]
+
+  [[course.item]]
+  id = "7k"
+  title = "Project: the wrong bank account"
+  requires = ["7j"]
+  minutes = [75, 120]
+  recalls = ["7j", "7f", "3k"]
+  certs = ["sec 1.3 P", "sec 2.3 P", "sec 2.5 P", "sec 4.5 PR", "sec 4.7 PR", "sec 4.8 PR", "cc 2.3 P", "cc 3.2 PR", "cc 5.2 P", "cc 5.3 PR"]
+
+  [[course.item]]
+  id = "7l"
+  title = "The assessment"
+  requires = ["7k"]
+  minutes = [50, 80]
+  recalls = ["7k", "7g", "7c"]
+  certs = ["net 4.1 A", "sec 1.3 A", "sec 2.1 A", "sec 2.3 A", "sec 2.5 RA", "sec 4.3 A", "sec 4.5 RA", "sec 4.7 A", "sec 4.8 A", "cc 2.3 RA", "cc 3.2 A", "cc 5.1 A", "cc 5.2 RA", "cc 5.3 A"]
 
 [[course]]
 id = "course8"
 folder = "course8-linux"
 title = "Linux, systems and administration"
 group = "core"
-status = "planned"
+status = "ready"
 requires = ["course6", "course7"]
+
+  [[course.item]]
+  id = "8a"
+  title = "Linux on your own PC"
+  minutes = [45, 90]
+  recalls = ["1g", "0a", "6k"]
+  certs = ["sec 1.3 R", "cc 5.1 R"]
+
+  [[course.item]]
+  id = "8b"
+  title = "Where everything is"
+  requires = ["8a"]
+  minutes = [30, 45]
+  recalls = ["8a", "1c", "0b"]
+  certs = ["sec 2.3 R"]
+
+  [[course.item]]
+  id = "8c"
+  title = "Small commands, put together"
+  requires = ["8b"]
+  minutes = [40, 60]
+  recalls = ["8b", "7g", "2f"]
+  certs = ["sec 2.5 P", "sec 4.8 IPR", "cc 5.2 PR"]
+
+  [[course.item]]
+  id = "8d"
+  title = "Who may do what with a file"
+  requires = ["8c"]
+  minutes = [40, 60]
+  recalls = ["8c", "7f", "0e"]
+  certs = ["sec 1.1 R", "sec 4.1 IP", "sec 4.5 IPR", "cc 3.2 IPR"]
+
+  [[course.item]]
+  id = "8e"
+  title = "Users, groups and sudo"
+  requires = ["8d"]
+  minutes = [35, 50]
+  recalls = ["8d", "3e", "8b"]
+  certs = ["sec 4.5 IPR", "cc 1.1 R", "cc 3.1 IP", "cc 3.2 IPR"]
+
+  [[course.item]]
+  id = "8f"
+  title = "Installing programs"
+  requires = ["8e"]
+  minutes = [25, 40]
+  recalls = ["8e", "3f", "7i"]
+  certs = ["sec 1.3 IR", "sec 4.3 IPR", "cc 5.1 R", "cc 5.4 IR"]
+
+  [[course.item]]
+  id = "8g"
+  title = "Processes, and how to stop them"
+  requires = ["8f"]
+  minutes = [30, 45]
+  recalls = ["8f", "0d", "8d"]
+  certs = ["sec 1.3 R", "sec 2.5 IPR", "sec 4.5 R", "cc 3.2 R"]
+
+  [[course.item]]
+  id = "8h"
+  title = "Variables and a first script"
+  requires = ["8g"]
+  minutes = [40, 60]
+  recalls = ["8g", "1f", "6j"]
+  certs = ["sec 2.4 R"]
+
+  [[course.item]]
+  id = "8i"
+  title = "Services and ports"
+  requires = ["8h"]
+  minutes = [45, 70]
+  recalls = ["8h", "2e", "8e"]
+  certs = ["net 1.4 PR", "net 5.5 IP", "sec 4.1 I", "sec 4.5 R", "cc 3.2 R", "cc 4.1 R"]
+
+  [[course.item]]
+  id = "8j"
+  title = "Scheduled tasks"
+  requires = ["8i"]
+  minutes = [30, 45]
+  recalls = ["8i", "3i", "8c"]
+  certs = ["sec 2.5 IP", "sec 3.4 R", "cc 2.2 R"]
+
+  [[course.item]]
+  id = "8k"
+  title = "Reading a server's logs"
+  requires = ["8j"]
+  minutes = [40, 60]
+  recalls = ["8j", "7j", "3j"]
+  certs = ["sec 2.5 IP", "sec 4.8 IPR", "cc 5.2 IPR"]
+
+  [[course.item]]
+  id = "8l"
+  title = "Your own SSH server"
+  requires = ["8k"]
+  minutes = [45, 70]
+  recalls = ["8k", "8d", "2h"]
+  certs = ["net 3.5 IP", "net 4.3 PR", "sec 3.2 IP", "sec 4.1 IPR", "sec 4.5 R", "cc 3.2 R", "cc 4.1 R"]
+
+  [[course.item]]
+  id = "8m"
+  title = "Making a server safer"
+  requires = ["8l"]
+  minutes = [45, 70]
+  recalls = ["8l", "3d", "8i"]
+  certs = ["net 3.1 I", "net 4.3 IP", "net 5.5 R", "sec 1.1 R", "sec 1.2 I", "sec 2.4 P", "sec 4.1 IPR", "cc 3.1 P", "cc 4.2 R", "cc 5.4 IP"]
+
+  [[course.item]]
+  id = "8n"
+  title = "Project: somebody was on the server"
+  requires = ["8m"]
+  minutes = [75, 120]
+  recalls = ["8m", "3k", "8j"]
+  certs = ["sec 1.2 R", "sec 2.5 PR", "sec 4.5 P", "sec 4.7 PR", "sec 4.8 P", "cc 3.1 P", "cc 5.2 P", "cc 5.3 PR", "cc 5.4 R"]
+
+  [[course.item]]
+  id = "8o"
+  title = "The assessment"
+  requires = ["8n"]
+  minutes = [60, 100]
+  recalls = ["8n", "8h", "6j"]
+  certs = ["net 3.5 A", "sec 2.4 R", "sec 2.5 A", "sec 4.1 A", "sec 4.5 A", "sec 4.7 RA", "sec 4.8 A", "cc 3.2 A", "cc 5.2 A", "cc 5.3 RA"]
 
 [[course]]
 id = "course9"
 folder = "course9-dataAutomation"
 title = "Data and security automation"
 group = "core"
-status = "planned"
-requires = ["course8"]
+status = "ready"
+requires = ["course5", "course8"]
+
+  [[course.item]]
+  id = "9a"
+  title = "Reading a CSV, and some statistics"
+  minutes = [45, 75]
+  was = ["p4a"]
+  recalls = ["5n", "5f", "8c"]
+  certs = []
+
+  [[course.item]]
+  id = "9b"
+  title = "Grades: average and rank"
+  requires = ["9a"]
+  minutes = [40, 70]
+  was = ["p4b"]
+  recalls = ["9a", "5n", "7g"]
+  certs = ["sec 4.8 R", "cc 5.2 R"]
+
+  [[course.item]]
+  id = "9c"
+  title = "Who's attacking my server? (web access log)"
+  requires = ["9b"]
+  minutes = [90, 150]
+  was = ["p4c"]
+  recalls = ["9b", "9a", "2f"]
+  certs = ["net 1.4 R", "sec 2.5 P", "sec 4.4 IP", "sec 4.8 IP", "cc 5.2 IP", "sec 4.6 P"]
+
+  [[course.item]]
+  id = "9d"
+  title = "The SSH break-in detector (auth.log)"
+  requires = ["9c"]
+  minutes = [60, 100]
+  was = ["p4d"]
+  recalls = ["9c", "8k", "5o"]
+  certs = ["sec 2.5 P", "sec 4.7 P", "sec 4.8 PR", "cc 5.2 PR", "sec 4.6 P"]
+
+  [[course.item]]
+  id = "9e"
+  title = "Leaked passwords"
+  requires = ["9d"]
+  minutes = [75, 120]
+  was = ["p4e"]
+  recalls = ["9d", "7c", "3g"]
+  certs = ["sec 2.5 I", "sec 4.5 IPR", "cc 2.3 IPR"]
+
+  [[course.item]]
+  id = "9f"
+  title = "Spot the fraud with Benford's law"
+  requires = ["9e"]
+  minutes = [50, 80]
+  was = ["p4f"]
+  recalls = ["9e", "9c", "3j"]
+  certs = ["sec 4.4 IPR"]
+
+  [[course.item]]
+  id = "9g"
+  title = "pandas"
+  requires = ["9f"]
+  minutes = [75, 120]
+  was = ["p4g"]
+  recalls = ["9b", "9f", "5q"]
+  certs = []
+
+  [[course.item]]
+  id = "9h"
+  title = "Charts"
+  requires = ["9g"]
+  minutes = [50, 90]
+  was = ["p4h"]
+  recalls = ["9g", "9c", "8j"]
+  certs = []
+
+  [[course.item]]
+  id = "9i"
+  title = "Real Excel files"
+  requires = ["9h"]
+  minutes = [60, 100]
+  was = ["p4i"]
+  recalls = ["9h", "9a", "7b"]
+  certs = ["sec 2.3 R", "cc 2.3 R"]
+
+  [[course.item]]
+  id = "9j"
+  title = "Cleaning up messy data"
+  requires = ["9i"]
+  minutes = [60, 95]
+  was = ["p4j"]
+  recalls = ["9i", "9d", "5p"]
+  certs = []
+
+  [[course.item]]
+  id = "9k"
+  title = "Your own data"
+  requires = ["9j"]
+  minutes = [45, 75]
+  optional = true
+  was = ["p4k"]
+  recalls = ["9j", "9h", "6j"]
+  certs = ["sec 2.4 R"]
+
+  [[course.item]]
+  id = "9l"
+  title = "Phishing triage"
+  requires = ["9j"]
+  minutes = [75, 120]
+  was = ["p4l"]
+  recalls = ["9j", "7a", "9f"]
+  certs = ["sec 2.3 PR", "sec 4.4 IPR", "cc 2.3 PR"]
+
+  [[course.item]]
+  id = "9m"
+  title = "An incident timeline from three logs"
+  requires = ["9l"]
+  minutes = [90, 150]
+  recalls = ["9l", "9d", "7j", "8n"]
+  certs = ["sec 4.4 R", "sec 4.7 PR", "sec 4.8 IPR", "cc 5.2 P", "cc 5.3 PR"]
+
+  [[course.item]]
+  id = "9n"
+  title = "Project: the monthly security report"
+  requires = ["9m"]
+  minutes = [120, 240]
+  recalls = ["9m", "9d", "9i", "7i"]
+  certs = ["sec 2.1 R", "sec 4.3 PR", "sec 4.4 IP", "sec 4.8 PR", "cc 5.2 IPR", "cc 5.4 R", "sec 4.6 IP"]
+
+  [[course.item]]
+  id = "9o"
+  title = "The assessment"
+  requires = ["9n"]
+  minutes = [90, 150]
+  recalls = ["9n", "9m", "9j", "5x"]
+  certs = ["sec 2.5 A", "sec 4.4 RA", "sec 4.5 A", "sec 4.7 A", "sec 4.8 RA", "cc 2.3 A", "cc 5.2 RA", "cc 5.3 A"]
+
+[[course]]
+id = "course10"
+folder = "course10-capstone"
+title = "Capstone: a whole assignment"
+group = "core"
+status = "ready"
+requires = ["course9"]
+
+  [[course.item]]
+  id = "10a"
+  title = "The assignment"
+  minutes = [60, 90]
+  recalls = ["3l", "7k", "9d"]
+  certs = ["sec 5.3 PR", "cc 1.5 PR"]
+
+  [[course.item]]
+  id = "10b"
+  title = "Checking the evidence"
+  requires = ["10a"]
+  minutes = [75, 120]
+  recalls = ["10a", "7e", "8l"]
+  certs = ["sec 2.5 PR", "sec 4.7 P", "sec 4.8 PR", "cc 5.1 R"]
+
+  [[course.item]]
+  id = "10c"
+  title = "What happened?"
+  requires = ["10b"]
+  minutes = [90, 150]
+  recalls = ["10b", "7j", "5o"]
+  certs = ["sec 2.5 PR", "sec 4.7 PR", "sec 4.8 PR", "cc 5.2 P", "cc 5.3 P"]
+
+  [[course.item]]
+  id = "10d"
+  title = "Risks, fixes and proof"
+  requires = ["10c"]
+  minutes = [60, 100]
+  recalls = ["10c", "3b", "7i"]
+  certs = ["sec 2.1 P", "sec 4.3 PR", "sec 5.2 PR", "cc 1.2 PR"]
+
+  [[course.item]]
+  id = "10e"
+  title = "The report and the talk"
+  requires = ["10d"]
+  minutes = [120, 200]
+  recalls = ["10d", "3m", "6j"]
+  certs = ["sec 2.4 R", "sec 4.7 PR", "sec 5.2 PR", "cc 5.3 PR"]
 
 # ---------------------------------------------------------------- parked (being split into the path)
-
-[[course]]
-id = "course900"
-folder = "course900-git"
-title = "Git (old course0; becomes the final assessment of course6)"
-group = "parked"
-status = "ready"
-requires = []
-
-  [[course.item]]
-  id = "p0a"
-  title = "Oh My Git!, whoami.txt and a git quiz"
-
-  [[course.item]]
-  id = "p0b"
-  title = "SSH keys and git over SSH"
-  requires = ["p0a"]
-
-[[course]]
-id = "course901"
-folder = "course901-programmingBasics"
-title = "Programming basics in Python (old course1; becomes course5 milestones)"
-group = "parked"
-status = "ready"
-requires = []
-
-  [[course.item]]
-  id = "p1a"
-  title = "What is a REPL"
-
-  [[course.item]]
-  id = "p1b"
-  title = "Basic data types"
-
-  [[course.item]]
-  id = "p1c"
-  title = "Reading input from a user"
-
-  [[course.item]]
-  id = "p1d"
-  title = "Using a debugger"
-
-  [[course.item]]
-  id = "p1e"
-  title = "Addition program (stdin/stdout)"
-
-  [[course.item]]
-  id = "p1f"
-  title = "Slot machine game"
-
-  [[course.item]]
-  id = "p1g"
-  title = "GUI: yes/no buttons (tkinter)"
-  optional = true
-
-  [[course.item]]
-  id = "p1h"
-  title = "GUI calculator (tkinter)"
-  optional = true
-
-[[course]]
-id = "course904"
-folder = "course904-pythonExcel"
-title = "Python and Excel (old course4; becomes most of course9)"
-group = "parked"
-status = "ready"
-requires = []
-
-  [[course.item]]
-  id = "p4a"
-  title = "Apple harvest CSV stats (freebie)"
-  xp = 0                        # a free example: it passes untouched
-
-  [[course.item]]
-  id = "p4b"
-  title = "Student grades: average and rank"
-
-  [[course.item]]
-  id = "p4c"
-  title = "Who's attacking my server? (web access log)"
-
-  [[course.item]]
-  id = "p4d"
-  title = "SSH brute-force detector (auth.log)"
-
-  [[course.item]]
-  id = "p4e"
-  title = "Leaked password analysis"
-
-  [[course.item]]
-  id = "p4f"
-  title = "Spot the fraud with Benford's law"
-
-  [[course.item]]
-  id = "p4g"
-  title = "Pandas: redo 4b, explore a game stats table"
-  requires = ["p4b"]
-
-  [[course.item]]
-  id = "p4h"
-  title = "Charts with matplotlib"
-  requires = ["p4b", "p4c"]
-
-  [[course.item]]
-  id = "p4i"
-  title = "Real Excel with openpyxl"
-
-  [[course.item]]
-  id = "p4j"
-  title = "Messy data cleanup"
-
-  [[course.item]]
-  id = "p4k"
-  title = "Your own data export"
-  optional = true
-
-  [[course.item]]
-  id = "p4l"
-  title = "Phishing triage"
 
 # ---------------------------------------------------------------- later tracks (optional)
 
 [[course]]
 id = "trackA"
 folder = "trackA-architecture"
-title = "Logic gates, Logisim and LC-3 assembly (old course2)"
+title = "Logic gates, Logisim and LC-3 assembly"
 group = "track"
 status = "ready"
 requires = ["course5"]
@@ -434,98 +1277,183 @@ requires = ["course5"]
   [[course.item]]
   id = "A2a"
   title = "Logic gates in Logisim"
+  minutes = [30, 45]
+  recalls = ["0d", "3f"]
+  certs = ["sec 1.3 R", "cc 5.1 R"]
 
   [[course.item]]
   id = "A2b"
   title = "Everything from NAND"
   requires = ["A2a"]
+  minutes = [45, 75]
+  recalls = ["A2a", "0f"]
+  certs = []
 
   [[course.item]]
   id = "A2c"
   title = "Half adder"
   requires = ["A2a"]
+  minutes = [20, 35]
+  recalls = ["A2a", "3a"]
+  certs = ["sec 1.1 R", "cc 1.1 R"]
 
   [[course.item]]
   id = "A2d"
   title = "Full adder"
   requires = ["A2c"]
+  minutes = [30, 50]
+  recalls = ["A2c", "A2a", "3b"]
+  certs = ["sec 5.2 R", "cc 1.2 R"]
 
   [[course.item]]
   id = "A2e"
   title = "4-bit ripple-carry adder"
   requires = ["A2d"]
+  minutes = [45, 75]
+  recalls = ["A2d", "A2c", "1c"]
+  certs = []
 
   [[course.item]]
   id = "A2f"
   title = "Binary, hex, two's complement, hand-assembling LC-3"
+  minutes = [45, 70]
+  recalls = ["3f", "0b", "2b"]
+  certs = ["net 1.7 R", "sec 1.3 R", "cc 4.1 R", "cc 5.1 R"]
 
   [[course.item]]
   id = "A2g"
   title = "LC-3: add"
   requires = ["A2f"]
+  minutes = [30, 45]
+  recalls = ["A2f", "0a", "1e"]
+  certs = []
 
   [[course.item]]
   id = "A2h"
   title = "LC-3: subtract"
   requires = ["A2g"]
+  minutes = [25, 40]
+  recalls = ["A2g", "A2f", "3f"]
+  certs = ["sec 1.3 R", "cc 5.1 R"]
 
   [[course.item]]
   id = "A2i"
   title = "LC-3: multiply with a loop"
   requires = ["A2g"]            # ADD + a loop counter; no subtraction needed
+  minutes = [35, 60]
+  recalls = ["A2g", "A2f", "0d"]
+  certs = []
 
   [[course.item]]
   id = "A2j"
   title = "LC-3: hello world"
   requires = ["A2f"]            # .STRINGZ + PUTS; no arithmetic needed
+  minutes = [25, 40]
+  recalls = ["A2f", "0c", "3g"]
+  certs = ["sec 1.3 R", "cc 2.3 R"]
 
   [[course.item]]
   id = "A2k"
   title = "LC-3: largest number in an array"
-  requires = ["A2h"]
+  requires = ["A2h", "A2i"]     # subtract to compare, and a loop
+  minutes = [45, 75]
+  recalls = ["A2h", "A2g", "3c"]
+  certs = ["sec 2.4 R"]
 
   [[course.item]]
   id = "A2l"
   title = "LC-3: SHOUT (GETC/OUT)"
-  requires = ["A2h", "A2j"]     # "subtract x20" is the 2h technique; output like 2j
+  requires = ["A2h", "A2i", "A2j"]     # "subtract x20" is the 2h technique; a loop like 2i; output like 2j
+  minutes = [45, 75]
+  recalls = ["A2j", "A2h", "2e"]
+  certs = ["net 1.4 R", "cc 4.1 R"]
+
+  [[course.item]]
+  id = "A2m"
+  title = "The assessment"
+  requires = ["A2e", "A2i", "A2k", "A2l"]
+  minutes = [60, 120]
+  recalls = ["A2l", "A2i", "A2e"]
+  certs = []
 
 [[course]]
 id = "trackB"
 folder = "trackB-C"
-title = "C, memory and exploitation (old course3)"
+title = "C, memory and exploitation"
 group = "track"
 status = "ready"
 requires = ["course5"]          # decision 2026-12-17: on Windows, the track README's WSL setup comes first
 
   [[course.item]]
+  id = "B1a"
+  title = "From Python to C"
+  minutes = [45, 75]
+  recalls = ["0d", "1c"]
+  certs = []
+
+  [[course.item]]
+  id = "B1b"
+  title = "Arrays and addresses"
+  requires = ["B1a"]
+  minutes = [45, 75]
+  recalls = ["B1a", "2e"]
+  certs = ["net 1.4 R", "cc 4.1 R"]
+
+  [[course.item]]
   id = "B3a"
-  title = "Hello world with printf"
+  title = "printf and its placeholders"
+  requires = ["B1b"]
+  minutes = [20, 35]
+  recalls = ["B1b", "B1a", "3b"]
+  certs = ["sec 2.1 R", "cc 1.2 R"]
 
   [[course.item]]
   id = "B3b"
   title = "malloc, calloc and free"
   requires = ["B3a"]
+  minutes = [40, 60]
+  recalls = ["B3a", "B1b", "3c"]
+  certs = ["sec 2.4 R"]
 
   [[course.item]]
   id = "B3c"
-  title = "memcpy and the null byte (freebie)"
-  xp = 0                        # a free example: it passes untouched
+  title = "Copying text, and the null byte"
   requires = ["B3b"]
+  minutes = [20, 30]
+  recalls = ["B3b", "B1b", "3f"]
+  certs = ["sec 1.3 R", "cc 5.1 R"]
 
   [[course.item]]
   id = "B3d"
   title = "Sorting 1M numbers: C vs Python"
-  requires = ["B3a"]
+  requires = ["B3b"]
+  minutes = [40, 70]
+  recalls = ["B3b", "B1a", "3g"]
+  certs = ["sec 1.3 R", "cc 2.3 R"]
 
   [[course.item]]
   id = "B3e"
   title = "Buffer overflow and command injection: exploit, then fix"
   requires = ["B3c"]
+  minutes = [90, 150]
+  recalls = ["B3c", "B3b", "0e"]
+  certs = ["sec 1.1 R", "sec 2.5 IP", "sec 4.1 IP", "cc 3.2 R"]
 
   [[course.item]]
   id = "B3f"
   title = "Structs"
-  requires = ["B3a"]
+  requires = ["B3c"]
+  minutes = [40, 70]
+  recalls = ["B3c", "B1b", "3a"]
+  certs = ["sec 1.1 R", "cc 1.1 R"]
+
+  [[course.item]]
+  id = "B3g"
+  title = "The assessment"
+  requires = ["B3d", "B3e", "B3f"]
+  minutes = [75, 120]
+  recalls = ["B3f", "B3e", "B3b"]
+  certs = ["sec 1.1 A", "sec 2.5 RA", "cc 3.2 A"]
 
 [[course]]
 id = "trackC"
@@ -536,54 +1464,369 @@ status = "ready"
 requires = ["course5"]
 
   [[course.item]]
+  id = "C1a"
+  title = "Your own kind of object"
+  minutes = [45, 75]
+  recalls = ["0d", "3e"]
+  certs = []
+
+  [[course.item]]
+  id = "C1b"
+  title = "Counting steps (Big-O)"
+  requires = ["C1a"]
+  minutes = [45, 75]
+  recalls = ["C1a", "3g"]
+  certs = []
+
+  [[course.item]]
   id = "C6a"
   title = "Dynamic array"
+  requires = ["C1b"]
+  minutes = [60, 100]
+  recalls = ["C1b", "C1a", "1d"]
+  certs = []
 
   [[course.item]]
   id = "C6b"
   title = "Tuples"
+  requires = ["C6a"]
+  minutes = [35, 55]
+  recalls = ["C6a", "C1b", "3f"]
+  certs = []
 
   [[course.item]]
   id = "C6c"
   title = "Singly linked list"
+  requires = ["C6b"]
+  minutes = [75, 120]
+  recalls = ["C6a", "C1a", "2c"]
+  certs = []
 
   [[course.item]]
   id = "C6d"
   title = "Doubly linked list as a deque"
   requires = ["C6c"]
+  minutes = [60, 100]
+  recalls = ["C6c", "C6a", "2h"]
+  certs = []
+
+  [[course.item]]
+  id = "C6g"
+  title = "Project: Snake (tkinter)"
+  requires = ["C6d"]
+  minutes = [75, 120]
+  recalls = ["C6d", "C6b", "1e"]
+  certs = []
+
+  [[course.item]]
+  id = "C1c"
+  title = "A function that calls itself (recursion)"
+  requires = ["C1b"]
+  minutes = [45, 75]
+  recalls = ["C1b", "C1a", "1c"]
+  certs = []
 
   [[course.item]]
   id = "C6e"
   title = "Binary search tree"
+  requires = ["C1c", "C6c"]
+  minutes = [90, 150]
+  recalls = ["C1c", "C6c", "2d"]
+  certs = []
 
   [[course.item]]
   id = "C6f"
   title = "B-tree"
   requires = ["C6e"]
-
-  [[course.item]]
-  id = "C6g"
-  title = "Project: Snake (tkinter)"
+  minutes = [120, 180]
+  recalls = ["C6e", "C1b", "3i"]
+  certs = []
 
   [[course.item]]
   id = "C6h"
   title = "Rock-paper-scissors bot tournament"
+  requires = ["C6b"]
+  minutes = [60, 150]
+  recalls = ["C6b", "C1b", "3j"]
+  certs = []
+
+  [[course.item]]
+  id = "C6i"
+  title = "The assessment"
+  requires = ["C6f", "C6g", "C6h"]
+  minutes = [90, 150]
+  recalls = ["C6f", "C6d", "C1b"]
+  certs = []
 
 [[course]]
 id = "trackD"
 folder = "trackD-webSecurity"
-title = "Web security (Django Girls, bWAPP)"
+title = "Web security: build it, attack it, repair it"
 group = "track"
-status = "planned"
-requires = ["course9"]
+status = "ready"
+requires = ["course5"]          # Python, and through it course2 (HTTP) and course3. D5 also needs G2. (Was course9 until 2026-12-28: nothing in here needs it.)
+
+  [[course.item]]
+  id = "D1"
+  title = "How a web app answers"
+  minutes = [45, 75]
+  recalls = ["2f", "5n", "2b"]
+  certs = []
+
+  [[course.item]]
+  id = "D2"
+  title = "Forms, and what the visitor sends"
+  requires = ["D1"]
+  minutes = [45, 75]
+  recalls = ["D1", "2f", "5p"]
+  certs = ["sec 2.3 I", "sec 2.4 IP", "sec 4.1 IP"]
+
+  [[course.item]]
+  id = "D3"
+  title = "Cookies and sessions"
+  requires = ["D2"]
+  minutes = [60, 90]
+  recalls = ["D2", "D1", "5q"]
+  certs = ["sec 2.4 IPR", "sec 4.1 PR", "sec 4.5 IP"]
+
+  [[course.item]]
+  id = "D4"
+  title = "Who may see this?"
+  requires = ["D3"]
+  minutes = [45, 75]
+  recalls = ["D3", "D1", "3e"]
+  certs = ["sec 2.4 IP", "sec 4.5 IPR", "cc 3.2 IPR"]
+
+  [[course.item]]
+  id = "D5"
+  title = "SQL injection"
+  requires = ["D4", "G2"]
+  minutes = [60, 90]
+  recalls = ["D4", "D2", "G2"]
+  certs = ["sec 2.3 R", "sec 2.4 IPR", "sec 2.5 IP", "sec 4.1 IPR"]
+
+  [[course.item]]
+  id = "D6"
+  title = "Scripts in a page"
+  requires = ["D4"]
+  minutes = [60, 90]
+  recalls = ["D4", "D3", "3d"]
+  certs = ["sec 1.1 R", "sec 2.4 IPR", "sec 2.5 IP", "sec 4.1 IPR", "cc 4.2 R"]
+
+  [[course.item]]
+  id = "D7"
+  title = "A click you didn't mean"
+  requires = ["D6"]
+  minutes = [60, 90]
+  recalls = ["D6", "D3", "3h"]
+  certs = ["sec 2.3 R", "sec 2.4 IP", "sec 2.5 IPR", "sec 4.1 IPR"]
+
+  [[course.item]]
+  id = "D8"
+  title = "Files: paths and uploads"
+  requires = ["D7"]
+  minutes = [60, 90]
+  recalls = ["D7", "D2", "1c"]
+  certs = ["sec 2.3 R", "sec 2.4 IP", "sec 2.5 IPR", "sec 4.1 IPR"]
+
+  [[course.item]]
+  id = "D9"
+  title = "Secrets, error pages and passwords"
+  requires = ["D8"]
+  minutes = [75, 120]
+  recalls = ["D8", "3g", "3j"]
+  certs = ["sec 1.3 IPR", "sec 4.1 IPR", "sec 4.5 R", "cc 5.1 P"]
+
+  [[course.item]]
+  id = "D10"
+  title = "Project: a shop with seven holes"
+  requires = ["D5", "D9"]
+  minutes = [240, 360]
+  recalls = ["D9", "D4", "3b"]
+  certs = ["sec 2.1 PR", "sec 2.4 P", "sec 4.1 PR", "sec 4.3 IP", "sec 5.2 PR", "cc 1.2 PR"]
+
+  [[course.item]]
+  id = "D11"
+  title = "The assessment"
+  requires = ["D10"]
+  minutes = [90, 150]
+  recalls = ["D10", "D7", "3l"]
+  certs = ["sec 2.4 A", "sec 2.5 RA", "sec 4.1 A", "sec 4.5 A", "cc 1.5 R", "cc 3.2 A"]
 
 [[course]]
 id = "trackE"
 folder = "trackE-crypto"
-title = "Cryptography (cryptopals, TLS basics)"
+title = "Cryptography, by hand first, then in Python"
 group = "track"
-status = "planned"
-requires = ["course9"]
+status = "ready"
+requires = ["course3"]          # the by-hand part needs no programming (decision 2026-12-28). The Python part (E12 to E21) requires course5, item by item
+
+  [[course.item]]
+  id = "E1"
+  title = "Counting on a clock"
+  minutes = [30, 45]
+  recalls = ["3f", "2g"]
+  certs = ["net 4.1 R", "sec 1.3 R", "cc 5.1 R"]
+
+  [[course.item]]
+  id = "E2"
+  title = "Caesar's cipher, and how it breaks"
+  requires = ["E1"]
+  minutes = [30, 45]
+  recalls = ["E1", "3g", "3f"]
+  certs = ["sec 1.3 R", "sec 4.5 R", "cc 2.3 R", "cc 5.1 R"]
+
+  [[course.item]]
+  id = "E3"
+  title = "Bits and XOR"
+  requires = ["E2"]
+  minutes = [40, 60]
+  recalls = ["E2", "E1", "3f"]
+  certs = ["sec 1.3 R", "cc 5.1 R"]
+
+  [[course.item]]
+  id = "E4"
+  title = "Agreeing on a secret in public"
+  requires = ["E3"]
+  minutes = [40, 60]
+  recalls = ["E3", "E1", "2g"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E5"
+  title = "RSA: make your own keys"
+  requires = ["E4"]
+  minutes = [40, 60]
+  recalls = ["E4", "E3", "3f"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E6"
+  title = "RSA: use it, then break it"
+  requires = ["E5"]
+  minutes = [45, 70]
+  recalls = ["E5", "E2"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E7"
+  title = "Simplified DES: shuffles and round keys"
+  requires = ["E6"]
+  minutes = [35, 50]
+  recalls = ["E6", "E3", "E2"]
+  certs = ["sec 1.3 R", "cc 5.1 R"]
+
+  [[course.item]]
+  id = "E8"
+  title = "Simplified DES: two rounds by hand"
+  requires = ["E7"]
+  minutes = [60, 90]
+  recalls = ["E7", "E3", "E5"]
+  certs = ["sec 1.3 R", "cc 5.1 R"]
+
+  [[course.item]]
+  id = "E9"
+  title = "Why DES died, and what came after"
+  requires = ["E8"]
+  minutes = [30, 45]
+  recalls = ["E8", "E6", "3g"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E10"
+  title = "Blocks and patterns"
+  requires = ["E9"]
+  minutes = [35, 50]
+  recalls = ["E9", "E6", "E2"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E11"
+  title = "The assessment"
+  requires = ["E10"]
+  minutes = [60, 100]
+  recalls = ["E10", "E5", "E1"]
+  certs = ["sec 1.3 RA", "cc 5.1 RA"]
+
+  [[course.item]]
+  id = "E12"
+  title = "Bytes, hex and Base64 in Python"
+  requires = ["E11", "course5"]
+  minutes = [40, 60]
+  recalls = ["E9", "3f", "5i"]
+  certs = ["sec 1.3 PR", "cc 5.1 PR"]
+
+  [[course.item]]
+  id = "E13"
+  title = "XOR in Python"
+  requires = ["E12", "course5"]
+  minutes = [40, 60]
+  recalls = ["E12", "E3", "5d"]
+  certs = ["sec 1.3 P", "cc 5.1 P"]
+
+  [[course.item]]
+  id = "E14"
+  title = "Break a key of one byte"
+  requires = ["E13", "course5"]
+  minutes = [45, 70]
+  recalls = ["E13", "E2", "5j"]
+  certs = ["sec 1.3 P", "cc 5.1 P"]
+
+  [[course.item]]
+  id = "E15"
+  title = "Break a key that repeats"
+  requires = ["E14", "course5"]
+  minutes = [50, 80]
+  recalls = ["E14", "E13", "E3"]
+  certs = ["sec 1.3 PR", "cc 5.1 PR"]
+
+  [[course.item]]
+  id = "E16"
+  title = "AES, block by block"
+  requires = ["E15", "course5"]
+  minutes = [45, 70]
+  recalls = ["E15", "E9", "5o"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E17"
+  title = "Padding and CBC"
+  requires = ["E16", "course5"]
+  minutes = [50, 80]
+  recalls = ["E16", "E10", "5p"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E18"
+  title = "Read a secret without the key"
+  requires = ["E17", "course5"]
+  minutes = [50, 80]
+  recalls = ["E17", "E16", "5k"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E19"
+  title = "Change a message without the key"
+  requires = ["E18", "course5"]
+  minutes = [50, 80]
+  recalls = ["E18", "E17", "3f"]
+  certs = ["sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E20"
+  title = "TLS: everything together"
+  requires = ["E19", "course5"]
+  minutes = [50, 80]
+  recalls = ["E19", "E4", "2g"]
+  certs = ["net 4.1 IPR", "sec 1.3 IPR", "cc 5.1 IPR"]
+
+  [[course.item]]
+  id = "E21"
+  title = "The assessment of the Python part"
+  requires = ["E20", "course5"]
+  minutes = [75, 120]
+  recalls = ["E20", "E19", "E15"]
+  certs = ["net 4.1 RA", "sec 1.3 RA", "cc 5.1 RA"]
 
 [[course]]
 id = "trackF"
@@ -598,6 +1841,7 @@ requires = ["course1"]          # opens early: it builds on the terminal and nee
   title = "Your first script"
   minutes = [30, 45]
   recalls = ["1f", "1d", "0e"]
+  certs = ["sec 1.1 R", "cc 3.2 R"]
 
   [[course.item]]
   id = "F2"
@@ -605,6 +1849,7 @@ requires = ["course1"]          # opens early: it builds on the terminal and nee
   requires = ["F1"]
   minutes = [30, 45]
   recalls = ["F1", "1b", "0b"]
+  certs = ["sec 2.3 R"]
 
   [[course.item]]
   id = "F3"
@@ -612,6 +1857,7 @@ requires = ["course1"]          # opens early: it builds on the terminal and nee
   requires = ["F2"]
   minutes = [40, 60]
   recalls = ["F2", "1d", "0b"]
+  certs = ["sec 2.3 R"]
 
   [[course.item]]
   id = "F4"
@@ -619,6 +1865,7 @@ requires = ["course1"]          # opens early: it builds on the terminal and nee
   requires = ["F3"]
   minutes = [40, 60]
   recalls = ["F3", "F2", "1c"]
+  certs = []
 
   [[course.item]]
   id = "F5"
@@ -626,6 +1873,7 @@ requires = ["course1"]          # opens early: it builds on the terminal and nee
   requires = ["F4"]
   minutes = [40, 60]
   recalls = ["F4", "F2", "1e"]
+  certs = []
 
   [[course.item]]
   id = "F6"
@@ -633,6 +1881,7 @@ requires = ["course1"]          # opens early: it builds on the terminal and nee
   requires = ["F5"]
   minutes = [40, 60]
   recalls = ["F5", "F3", "0e"]
+  certs = ["sec 2.5 IP", "sec 4.5 R", "sec 4.8 IP", "cc 5.2 IP"]
 
   [[course.item]]
   id = "F7"
@@ -640,6 +1889,7 @@ requires = ["course1"]          # opens early: it builds on the terminal and nee
   requires = ["F6"]
   minutes = [40, 60]
   recalls = ["F6", "0b", "1c"]
+  certs = ["sec 2.3 R"]
 
   [[course.item]]
   id = "F8"
@@ -647,6 +1897,15 @@ requires = ["course1"]          # opens early: it builds on the terminal and nee
   requires = ["F7"]
   minutes = [60, 90]
   recalls = ["F7", "F4", "F3"]
+  certs = []
+
+  [[course.item]]
+  id = "F9"
+  title = "The assessment"
+  requires = ["F8"]
+  minutes = [60, 120]
+  recalls = ["F8", "F6", "F4"]
+  certs = ["sec 4.8 A", "cc 5.2 A"]
 
 [[course]]
 id = "trackG"
@@ -661,6 +1920,7 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   title = "Tables and SELECT"
   minutes = [30, 45]
   recalls = ["1a", "1e", "0c"]
+  certs = []
 
   [[course.item]]
   id = "G2"
@@ -668,6 +1928,7 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G1"]
   minutes = [30, 45]
   recalls = ["G1", "0f"]
+  certs = []
 
   [[course.item]]
   id = "G3"
@@ -675,6 +1936,7 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G2"]
   minutes = [40, 60]
   recalls = ["G2", "G1", "0d"]
+  certs = []
 
   [[course.item]]
   id = "G4"
@@ -682,6 +1944,7 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G3"]
   minutes = [45, 60]
   recalls = ["G3", "G1", "0d"]
+  certs = []
 
   [[course.item]]
   id = "G5"
@@ -689,6 +1952,7 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G4"]
   minutes = [40, 60]
   recalls = ["G4", "G2", "0e"]
+  certs = ["sec 4.2 P", "cc 5.4 P"]
 
   [[course.item]]
   id = "G6"
@@ -696,6 +1960,7 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G5"]
   minutes = [40, 60]
   recalls = ["G5", "G3", "0b"]
+  certs = []
 
   [[course.item]]
   id = "G7"
@@ -703,6 +1968,7 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G6"]
   minutes = [40, 60]
   recalls = ["G6", "G2", "G3"]
+  certs = []
 
   [[course.item]]
   id = "G8"
@@ -710,6 +1976,7 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G7"]
   minutes = [60, 120]
   recalls = ["G7", "G5", "G4"]
+  certs = []
 
   [[course.item]]
   id = "G9"
@@ -717,6 +1984,7 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G8"]
   minutes = [60, 120]
   recalls = ["G8", "G7", "G5"]
+  certs = []
 
   [[course.item]]
   id = "G10"
@@ -724,6 +1992,7 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G9"]
   minutes = [60, 120]
   recalls = ["G9", "G6", "0e"]
+  certs = ["sec 2.5 P", "sec 4.5 PR", "sec 4.8 P", "cc 3.1 P", "cc 5.2 P"]
 
   [[course.item]]
   id = "G11"
@@ -731,6 +2000,7 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G10"]
   minutes = [60, 120]
   recalls = ["G10", "G4", "0c"]
+  certs = ["sec 2.3 R", "sec 4.2 P", "sec 4.3 P", "cc 5.4 P"]
 
   [[course.item]]
   id = "G12"
@@ -738,3 +2008,46 @@ requires = ["course1"]          # SQLite comes with Python; writing SQL needs no
   requires = ["G11"]
   minutes = [60, 120]
   recalls = ["G11", "G9", "G3"]
+  certs = []
+
+# Ideas for later (courses/README.md, "Ideas for later"). Planned tracks without items stay out of the skill tree and the website's sidebar.
+
+[[course]]
+id = "trackH"
+folder = "trackH-containersAndVMs"
+title = "Containers and virtual machines"
+group = "track"
+status = "planned"
+requires = ["course8"]
+
+[[course]]
+id = "trackI"
+folder = "trackI-android"
+title = "Android apps"
+group = "track"
+status = "planned"
+requires = ["course5"]
+
+[[course]]
+id = "trackJ"
+folder = "trackJ-codeWeaknesses"
+title = "Weaknesses in code (CWE)"
+group = "track"
+status = "planned"
+requires = ["course9"]
+
+[[course]]
+id = "trackK"
+folder = "trackK-localAI"
+title = "AI models on your own computer"
+group = "track"
+status = "planned"
+requires = ["course8"]
+
+[[course]]
+id = "trackL"
+folder = "trackL-graphics"
+title = "Graphics and games"
+group = "track"
+status = "planned"
+requires = ["course5"]

@@ -4,6 +4,8 @@
 
 **Time:** 40–60 min · **Before you start:** [2e: ports, TCP and UDP](../2e_ports/README.md)
 
+**Ready?** Can you say which port HTTPS uses? If not, reread [2e](../2e_ports/README.md) first.
+
 ## Remember?
 Answer in your head first, then open the answer. Bringing an old idea back is what makes it stick.
 
@@ -82,6 +84,52 @@ In words: every request gets exactly one response, and each starts with a status
 So 404 doesn't mean that the site is down. It means that the server is alive, and doesn't have that page.
 
 **4. Hidden isn't protected.** A page without a link can still be asked for by anyone who guesses its name, and everything a server sends can be read, also what the browser doesn't show. What protects a page is a server that refuses: 401 or 403.
+
+## More examples
+
+More practice with addresses and codes. Leave it out if you'd rather start the server right away.
+
+**1. Take it apart from left to right.**
+
+```text
+http://192.0.2.15:8000/photos/cat.png?size=small
+```
+
+| Part | Here | Notice |
+|---|---|---|
+| protocol | `http` | not encrypted |
+| host | `192.0.2.15` | an address instead of a name: then DNS isn't needed |
+| port | `8000` | not the usual 80, so it has to be written |
+| path | `/photos/cat.png` | everything up to the `?` |
+| query | `size=small` | extra information for the server |
+
+**2. One page, and one 404 in it.** A page opens fine, but there's an empty box where the logo should be. For the browser, that wasn't one request but three:
+
+```text
+GET /             200
+GET /style.css    200
+GET /logo.png     404
+```
+
+The browser first gets the page, and then asks for each picture and file that the page mentions. Each request has its own answer. So a page can work and still have a 404 inside it.
+
+**3. Two kinds of no.** Two colleagues can't open the same report.
+
+| | Kim sees 401 | Sam sees 403 |
+|---|---|---|
+| The server says | log in first | I won't give you this |
+| What helps | logging in | asking the owner of the report for access |
+| What doesn't help | asking for more rights | logging in again and again |
+
+The number saves both of them a useless afternoon.
+
+**4. Now you.** `https://help.example.org:8443/printer` works. Somebody leaves out `:8443` "because it looks untidy", and now gets something else. Why?
+
+<details><summary>Answer</summary>
+
+Without a port, the browser takes the usual one, 443 for https. That's another door on the same computer (2e), and behind it may be another program, or nothing. The port is part of the address.
+
+</details>
 
 ## Try it
 

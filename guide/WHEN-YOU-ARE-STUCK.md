@@ -5,6 +5,8 @@
 The grader can tell you *that* something is wrong, but not always *what kind* of wrong.
 Go down this list in order: the early checks are quick and catch most problems. Each one says how to recognise it and what to do.
 
+**Stuck on one question?** Get a hint, one step at a time: `py check.py 0b --hint` (use your lesson's name; [how it works](CHECKING-YOUR-WORK.md#hints-one-step-at-a-time)).
+
 **Rule of thumb:** if you've been stuck for more than twice the lesson's estimated time, stop and ask your mentor.
 That means the course skipped a step, and telling us is how it gets fixed.
 
@@ -47,14 +49,16 @@ Run your program yourself on the input from the hint and compare the result with
 
 **Signs:** you can't even start, or you don't know what a word in the lesson means.
 
-**Try:** look up the word in the [Glossary](../courses/course0-computerFoundations/GLOSSARY.md), and re-read the lessons listed in "Before you start".
-If the lesson uses something no earlier lesson taught, **that's the course's fault, not yours.** Tell your mentor.
+**Try:** look up the word in the [Glossary](../courses/course0-computerFoundations/GLOSSARY.md), and re-read the lessons listed in "Before you start". Under each word are related words and the lesson that teaches it.
+If the lesson uses something no earlier lesson taught, **that's the course's fault, not yours.** Tell your mentor, or write it down with `py feedback.py 0a` (use your lesson's name).
+
+**You knew it once, but it's gone?** That's normal. `py review.py --status` shows which lessons are worth rereading, and `py review.py` brings the ideas back a few at a time ([how it works](CHECKING-YOUR-WORK.md#your-daily-review-5-minutes)).
 
 ## 6. Is it just too advanced right now?
 
 **Signs:** you've done all of the above and still have no idea.
 
-**Try:** stop. Note down which lesson it is and how far you got, and bring it to your next mentor session.
+**Try:** stop. Note down where you got stuck with `py feedback.py 0a` (use your lesson's name; [how it works](CHECKING-YOUR-WORK.md#tell-us-how-the-lesson-went-1-minute)), and bring it to your next mentor session.
 Don't skip ahead on your own: on the beginner path, later lessons build on earlier ones.
 
 ## Asking for help (works for mentors and for the internet)

@@ -34,8 +34,10 @@ from pathlib import Path
 import pytest
 
 import game
+import hints
 import recall
 import report as answers_page
+import skills
 
 from helpers import GRADED, ROOT, Answer, SOLUTIONS, STRICT, has_fillmein
 from progress import item_status, progress_lines, too_early_tips
@@ -119,8 +121,13 @@ def pytest_addoption(parser):
     parser.addoption("--report", metavar="FILE", help="write the answered questions to an HTML page (grader/report.py)")
     parser.addoption(
         "--item", action="append", default=[], metavar="ID",
-        help="grade only these items, by exact id (0a, p4a, A2g) or whole courses (course0, trackA); comma-separated or repeated",
+        help="grade only these items, by exact id (0a, 9a, A2g) or whole courses (course0, trackA); comma-separated or repeated",
     )
+
+
+def _numbered(text: str) -> str:
+    """A sort key that knows numbers: course2 comes before course10, and E2 before E10."""
+    return re.sub(r"\d+", lambda n: n.group().zfill(4), text)
 
 
 def _course_short(course: str) -> str:
@@ -153,7 +160,7 @@ def pytest_collection_modifyitems(config, items):
     if unknown:
         guesses = difflib.get_close_matches(unknown[0], sorted(known_ids | known_courses), n=3, cutoff=0.5)
         raise pytest.UsageError(
-            f"there's no lesson or course called {', '.join(unknown)}. Lesson ids look like 0a, 1c or p4a "
+            f"there's no lesson or course called {', '.join(unknown)}. Lesson ids look like 0a, 1c or A2g "
             "(see courses/README.md); courses look like course0 or trackA."
             + (f" Did you mean: {', '.join(guesses)}?" if guesses else "")
         )
@@ -331,32 +338,43 @@ def _check_whole_tree():
                 WARNINGS[rel] = suggest_for_missing(rel)
 
 
-def _update_learner(entries, config) -> tuple[list[str], set[str], game.Standing | None]:
-    """Lines about XP, badges and today's review; every lesson ever passed; and the standing itself. Never fails the grading."""
+def _update_learner(entries, config) -> tuple[list[str], set[str], game.Standing | None, list[skills.Skill]]:
+    """Lines about XP, badges and today's review; every lesson ever passed; the standing itself; and the level of each idea.
+    Never fails the grading."""
     if config.option.keyword:  # after `-k`, "all its tests passed" may be only some of a lesson's tests
-        return [], set(), None
+        return [], set(), None, []
     today = date.today()
-    state, before, problem = recall.empty_state(), None, None
+    state, before, problem, new = recall.empty_state(), None, None, []
     passes = [i for i, s in item_status(entries).items() if s == "PASS"]
     # The history lives on the learner's PC. On GitHub (and for the solutions repo) only this run counts.
     on_pc = not os.environ.get("GITHUB_ACTIONS") and not STRICT and (ROOT / "review.py").is_file()
-    lines = []
+    lines, ideas = [], []
     try:
         if on_pc:
             path = recall.state_path(ROOT)
             state = recall.load(path)
-            before = game.standing(set(state["lessons"]), state["reviews"])
+            before = game.standing_of(state)
+        new = [i for i in passes if i not in state["lessons"]]
         if recall.record_passes(state, passes, today) and on_pc:
             recall.save(path, state)
         if on_pc:
-            due = min(len(recall.due_questions(*recall.load_course(ROOT), state, today)), recall.left_today(state, today))
+            if new and (ROOT / "feedback.py").is_file():
+                lines.append(f"How was {new[-1]}? Tell us in a minute (optional, not graded):  {_PY} feedback.py {new[-1]}")
+            old = [text for i, text in game.done_before(state).items() if i in {e["id"] for e in entries}]
+            if old:
+                lines.append(f"Done before, under an old name: {', '.join(old)}. "
+                             "Your XP and reviews stay; the lesson has new parts, so it's open again.")
+            questions, dependents = recall.load_course(ROOT)
+            if config.getoption("report"):  # not on GitHub: hints, reviews and sign-offs are only known on the learner's PC
+                ideas = skills.skills(state, questions)
+            due = min(len(recall.due_questions(questions, dependents, state, today)), recall.left_today(state, today))
             if due:
                 lines.append(f"Daily quest: {due} review question(s) are due. When you're ready:  {_PY} review.py")
     except (recall.StateError, OSError) as err:
         problem = f"Your review history was skipped: {err}"
     passed = set(state["lessons"]) | set(passes)
-    now = game.standing(passed, state["reviews"])
-    return game.standing_lines(now, before) + lines + ([problem] if problem else []), passed, now
+    now = game.standing(passed, state["reviews"], state["renamed"])
+    return game.standing_lines(now, before) + lines + ([problem] if problem else []), passed, now, ideas
 
 
 def pytest_terminal_summary(terminalreporter):
@@ -366,10 +384,10 @@ def pytest_terminal_summary(terminalreporter):
     if sys.version_info < (3, 12):
         WARNINGS["Python"] = (f"SETUP: this is Python {sys.version_info.major}.{sys.version_info.minor}; the course needs 3.12 "
                               f"or newer, so some results above may be wrong. Run: {_CHECK_SETUP}")
-    entries = sorted(RESULTS.values(), key=lambda e: (e["course"], e["id"], e["test"]))
+    entries = sorted(RESULTS.values(), key=lambda e: (_numbered(e["course"]), _numbered(e["id"]), e["test"]))
     too_early_tips(entries)
     progress = progress_lines(entries)
-    game_lines, passed, standing = _update_learner(entries, terminalreporter.config)
+    game_lines, passed, standing, ideas = _update_learner(entries, terminalreporter.config)
     header = ["Course", "Item", "Title", "Test", "Status", "Details / hint"]
     rows = [header] + [[e["course"], e["id"], e["title"], e["test"], e["status"], e["detail"]] for e in entries]
     widths = [max(len(str(r[i])) for r in rows) for i in range(len(header))]
@@ -385,6 +403,11 @@ def pytest_terminal_summary(terminalreporter):
         f"PASS {counts['PASS']}  FAIL {counts['FAIL']}  MISSING {counts['MISSING']}  TODO {counts['TODO']}  SKIP {counts['SKIP']}"
         f"   ({counts['PASS']}/{len(entries)} done)"
     )
+    what_now = [] if STRICT else hints.next_steps(entries)
+    if what_now:
+        tr.write_sep("-", "WHAT NOW")
+        for line in what_now:
+            tr.write_line(line)
     if progress:
         tr.write_sep("-", "YOUR PROGRESS")
         for line in progress:
@@ -394,7 +417,7 @@ def pytest_terminal_summary(terminalreporter):
         for line in game_lines:
             tr.write_line(line)
     if page := terminalreporter.config.getoption("report"):
-        answers_page.write(Path(page), entries, passed, standing)
+        answers_page.write(Path(page), entries, passed, standing, ideas)
         tr.write_line("")
         tr.write_line(f"Your answers as a web page: {page}  (open it in your browser)")
     if MISSING:
@@ -415,6 +438,8 @@ def pytest_terminal_summary(terminalreporter):
                 f"**{counts['PASS']}/{len(entries)} done** - PASS {counts['PASS']}, FAIL {counts['FAIL']}, MISSING {counts['MISSING']}, "
                 f"TODO {counts['TODO']}, SKIP {counts['SKIP']}\n\n"
             )
+            if what_now:
+                fh.write("### 🔎 What now\n\n```\n" + "\n".join(what_now) + "\n```\n\n")
             if progress:
                 fh.write("### 🧭 Your progress\n\n```\n" + "\n".join(progress) + "\n```\n\n")
             if game_lines:

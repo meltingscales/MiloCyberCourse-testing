@@ -39,10 +39,8 @@ Then go to the **[course list](../courses/README.md)** and start the first cours
 
 ## How the course is organised
 
-* **The beginner path**, course0 to course9: do these in order. Each one assumes only the ones before it.
-  course0 and course1 are ready; the rest are being written (marked 🚧).
-* **Parked courses** (folders starting `course9`): older material that still works and is graded,
-  and is being split into the beginner path. Only do these if your mentor suggests it.
+* **The beginner path**, course0 to course10: do these in order. Each one assumes only the ones before it.
+  The last one is a whole case, like at work.
 * **Later tracks** (folders starting `track`): optional advanced topics. Each one opens after a certain beginner course
   (the first three, after course5). Pick the ones that interest you.
 
@@ -64,12 +62,16 @@ Every new lesson follows the same pattern, so you always know what comes next:
 1. **Review** for 5 minutes: `py review.py` asks a few questions from lessons you've finished ([how it works](CHECKING-YOUR-WORK.md#your-daily-review-5-minutes)).
 2. **One lesson**, or the rest of the one you started.
 3. **Check it** (`py check.py 0a`), then save your work with GitHub Desktop.
+4. **Say how it went**: `py feedback.py 0a` asks six quick questions, like how clear the lesson was and where you got stuck. It takes about a minute,
+   it isn't graded, and you can skip any question ([how it works](CHECKING-YOUR-WORK.md#tell-us-how-the-lesson-went-1-minute)).
+
+(`0a` is the lesson's short name. Use the one you're working on.)
 
 ## Three rules
 
 1. **Stopping is fine.** Every lesson says where a good stopping point is. Use it.
 2. **Being stuck is information, not failure.** If a lesson takes more than twice its estimated time, stop and tell your mentor.
-   That usually means the course skipped a step, and we want to fix that.
+   That usually means the course skipped a step, and we want to fix that. `py feedback.py` is for exactly this, even when the lesson isn't finished.
 3. **Don't read the answers.** The answers are in a separate repo, `MiloCyberCourse-solutions`, so the grader can compare against them.
    Reading them skips the part where you actually learn.
 

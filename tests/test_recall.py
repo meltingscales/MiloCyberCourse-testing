@@ -2,10 +2,13 @@
 import json
 import subprocess
 import sys
+import tomllib
 from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
+
+from more_examples import without_more_examples
 
 import recall
 
@@ -114,9 +117,11 @@ def test_every_remember_question_in_the_course_is_found():
     hosts = [q.id.split("#")[0] for q in questions]
     pages = [p for p in ROOT.glob("courses/*/*/README.md") if "## Remember?" in p.read_text(encoding="utf-8")]
     assert len(set(hosts)) == len(pages)
-    for page in pages:
-        text = page.read_text(encoding="utf-8")
-        assert hosts.count(page.parent.name.split("_")[0]) == text.count("<summary>Answer</summary>"), page
+    courses = tomllib.loads((ROOT / "curriculum.toml").read_text(encoding="utf-8"))["course"]
+    for lesson, folder in [(i["id"], c["folder"]) for c in courses for i in c.get("item", [])]:
+        page = recall.lesson_page(ROOT, folder, lesson)  # trackA's lesson A2a is in 2a_gates
+        if page in pages:
+            assert hosts.count(lesson) == without_more_examples(page.read_text(encoding="utf-8")).count("<summary>Answer</summary>"), page
     for q in questions:
         assert q.text and q.answer and "<" not in q.text.replace("<name>", ""), q
     assert dependents["0a"] > dependents["0f"]
@@ -131,7 +136,7 @@ def play(folder: Path, answers: str, *args) -> str:
 def test_review_command(tmp_path):
     """The real command on a small copy of the course, with a hint, a wrong answer and stopping halfway."""
     (tmp_path / "grader").mkdir()
-    for name in ("review.py", "grader/recall.py", "grader/game.py", "curriculum.toml", "achievements.toml"):
+    for name in ("review.py", "grader/recall.py", "grader/game.py", "grader/skills.py", "curriculum.toml", "achievements.toml", "concepts.toml"):
         (tmp_path / name).write_bytes((ROOT / name).read_bytes())
     for page in ROOT.glob("courses/course0*/0*/README.md"):
         copy = tmp_path / page.relative_to(ROOT)
