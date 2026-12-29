@@ -1839,6 +1839,150 @@ A way of hashing that needs time and memory on purpose. It's used to store passw
 
 *Example:* scrypt, bcrypt and Argon2.  *See also:* [hash](#hash), [salt](#salt), [brute-force attack](#brute-force-attack).  *Lesson:* [D9](../trackD-webSecurity/D9_secrets_and_errors/README.md).
 
+## Games
+
+### game state
+All the values that say how a game stands right now. If you save them, you can go on later at exactly the same point.
+
+*Example:* in tic-tac-toe, the nine squares, and whose turn it is.  *See also:* [variable](#variable), [snapshot](#snapshot).  *Lesson:* [L1](../trackL-gamesAndGraphics/L1_tic_tac_toe/README.md).
+
+### minimax
+A way for a program to choose its move: it tries all moves up to the end of the game. In its own turn it takes the best result, and in the other player's turn it expects the worst.
+
+*Example:* a tic-tac-toe program that never loses.  *See also:* [recursion](#recursion).  *Lesson:* [L2](../trackL-gamesAndGraphics/L2_never_loses/README.md).
+
+### collision (games)
+Two things in a game want to be in the same place. The program has to notice it, and decide what happens. (For hashes, the word means [something else](#collision).)
+
+*Example:* the player walks against a wall, or the ball hits a brick.  *See also:* [game state](#game-state).  *Lesson:* [L3](../trackL-gamesAndGraphics/L3_crates/README.md), [L6](../trackL-gamesAndGraphics/L6_bricks/README.md).
+
+### snapshot
+A copy of everything, as it is at one moment. Whatever happens later doesn't change it.
+
+*Example:* an undo key goes back to the snapshot before the last step.  *See also:* [backup](#backup), [game state](#game-state).  *Lesson:* [L3](../trackL-gamesAndGraphics/L3_crates/README.md).
+
+### flood fill
+A way to find everything that hangs together: start at one place, go on to its neighbors, then to theirs, until a border stops you.
+
+*Example:* the paint bucket in a drawing program.  *See also:* [loop](#loop).  *Lesson:* [L4](../trackL-gamesAndGraphics/L4_mines/README.md).
+
+### list of lists
+A list whose entries are lists. It's the simplest way to store a table: one inner list for each row.
+
+*Example:* `grid[2][5]` is the row 2, and in it the place 5.  *See also:* [list](#list), [index](#index).  *Lesson:* [L5](../trackL-gamesAndGraphics/L5_falling_blocks/README.md).
+
+### frame (games)
+One picture of a game or a film. If about 60 of them are shown in a second, it looks like movement. (In networks and in C, the word means other things.)
+
+*Example:* "60 fps" means 60 frames per second.  *See also:* [velocity](#velocity).  *Lesson:* [L6](../trackL-gamesAndGraphics/L6_bricks/README.md).
+
+### velocity
+How fast something moves, and in which direction. On a screen, it's two numbers: one for left and right, and one for up and down.
+
+*Example:* `vx = 200, vy = 0` flies to the right, 200 pixels per second.  *See also:* [frame](#frame-games), [sine and cosine](#sine-and-cosine).  *Lesson:* [L6](../trackL-gamesAndGraphics/L6_bricks/README.md).
+
+### sine and cosine
+Two functions that turn an angle into a direction. They say how much of an arrow with the length 1 goes to the side, and how much goes straight on.
+
+*Example:* at 0 degrees, nothing goes to the side (sine 0), and everything straight on (cosine 1).  *See also:* [velocity](#velocity).  *Lesson:* [L6](../trackL-gamesAndGraphics/L6_bricks/README.md).
+
+### wrap-around
+What goes out on one side comes in again on the other. In Python, `%` does it.
+
+*Example:* four hours after 22 o'clock it's 2 o'clock: `(22 + 4) % 24`.  *See also:* [cellular automaton](#cellular-automaton).  *Lesson:* [L7](../trackL-gamesAndGraphics/L7_life/README.md).
+
+### cellular automaton
+A board of cells with a rule for each cell: it looks at its neighbors, and then all cells change at the same time.
+
+*Example:* Conway's Game of Life.  *See also:* [wrap-around](#wrap-around).  *Lesson:* [L7](../trackL-gamesAndGraphics/L7_life/README.md).
+
+## Graphics
+
+### pixel
+One dot of a picture. It has exactly one color, and it's the smallest thing that a screen can change.
+
+*Example:* a picture of 1920 x 1080 has about two million of them.  *See also:* [frame (games)](#frame-games), [byte](#byte).  *Lesson:* [L8](../trackL-gamesAndGraphics/L8_pixels/README.md).
+
+### bitmap (BMP)
+A picture file that lists the color of each pixel, one after the other. Before that comes a header, which says how wide and how high the picture is.
+
+*Example:* `cat.bmp`, whose first two bytes are the letters `BM`.  *See also:* [pixel](#pixel), [byte](#byte).  *Lesson:* [L8](../trackL-gamesAndGraphics/L8_pixels/README.md).
+
+### texture
+A picture that gets put on something in a game or a film: a wall, a floor, a ball.
+
+*Example:* one small picture of bricks, repeated along a whole street.  *See also:* [u and v](#u-and-v), [sprite](#sprite).  *Lesson:* [L9](../trackL-gamesAndGraphics/L9_textures/README.md).
+
+### u and v
+A place in a texture, as two numbers from 0 to 1. u says how far from left to right, v how far from top to bottom. That way, it doesn't matter how many pixels the picture has.
+
+*Example:* `u = 0.5, v = 0.5` is the middle of every picture.  *See also:* [texture](#texture).  *Lesson:* [L9](../trackL-gamesAndGraphics/L9_textures/README.md).
+
+### perspective
+What's far away looks smaller. On a screen, you get it by dividing by the distance.
+
+*Example:* two rails that seem to meet in the distance.  *See also:* [ray casting](#ray-casting).  *Lesson:* [L10](../trackL-gamesAndGraphics/L10_wire_cube/README.md).
+
+### weights (in a triangle)
+Three numbers that make 1 together. They say how much each corner of a triangle counts at a certain point. With them, you can mix colors or places in a texture. The technical name is *barycentric coordinates*.
+
+*Example:* in the middle of a triangle, all three are 1/3.  *See also:* [u and v](#u-and-v).  *Lesson:* [L11](../trackL-gamesAndGraphics/L11_textured_cube/README.md).
+
+### back side
+A side of an object that looks away from you. Drawing it would be wasted work, so a program leaves it out (*backface culling*).
+
+*Example:* three of the six sides of a box, at least.  *See also:* [texture](#texture).  *Lesson:* [L11](../trackL-gamesAndGraphics/L11_textured_cube/README.md).
+
+### ray
+A straight line that starts at one point and flies in one direction. Programs use it to find out what you see there.
+
+*Example:* the beam of a laser pointer.  *See also:* [ray casting](#ray-casting), [dot product](#dot-product).  *Lesson:* [L12](../trackL-gamesAndGraphics/L12_planet/README.md).
+
+### dot product
+One number that says how much two arrows point the same way. You multiply their parts in pairs, and add up. With arrows of length 1, it's 1 for the same direction, 0 for a right angle and -1 for opposite directions.
+
+*Example:* (1, 2) and (3, 4) give 1 * 3 + 2 * 4 = 11.  *See also:* [ray](#ray), [normal](#normal).  *Lesson:* [L12](../trackL-gamesAndGraphics/L12_planet/README.md).
+
+### normal
+An arrow that points straight away from a surface. It says which way the surface looks, and so how much light it gets.
+
+*Example:* a flagpole on flat ground.  *See also:* [dot product](#dot-product).  *Lesson:* [L12](../trackL-gamesAndGraphics/L12_planet/README.md).
+
+### ray casting
+A fast way to show a maze in 3D: for each column of the screen, one ray flies over a flat map until it meets a wall. The nearer the wall, the higher it's drawn.
+
+*Example:* *Wolfenstein 3D* (1992).  *See also:* [ray](#ray), [fisheye](#fisheye), [BSP tree](#bsp-tree).  *Lesson:* [L13](../trackL-gamesAndGraphics/L13_maze_rays/README.md).
+
+### fisheye
+A picture in which straight lines look bent, as through the peephole in a door. In a ray caster, it comes from taking the length of the ray in place of the distance ahead.
+
+*Example:* a straight wall that bulges in the middle.  *See also:* [ray casting](#ray-casting).  *Lesson:* [L13](../trackL-gamesAndGraphics/L13_maze_rays/README.md).
+
+### sprite
+A flat picture that stands in the game world and always turns its face to you.
+
+*Example:* the crystals in L14, or the monsters in games of the 1990s.  *See also:* [texture](#texture).  *Lesson:* [L14](../trackL-gamesAndGraphics/L14_maze_textures/README.md).
+
+### painter's algorithm
+Paint what's far away first, and what's near over it. Then what's near covers what's behind it, all by itself.
+
+*Example:* first the mountains, then the house, then the tree in front of it.  *See also:* [BSP tree](#bsp-tree).  *Lesson:* [L15](../trackL-gamesAndGraphics/L15_doom/README.md).
+
+### BSP tree
+A tree of walls. Each wall divides the others into those in front of it and those behind it. With that, a program finds the right order for painting from any place, without measuring distances. BSP means *binary space partitioning*.
+
+*Example:* *DOOM* (1993) stores one for each level.  *See also:* [tree](#tree), [recursion](#recursion), [painter's algorithm](#painters-algorithm).  *Lesson:* [L15](../trackL-gamesAndGraphics/L15_doom/README.md).
+
+### voxel
+One small cube of a world that's made of cubes, as a [pixel](#pixel) is one small square of a picture. A place is three whole numbers: x, y and z.
+
+*Example:* a world of 48 x 24 x 48 voxels has room for about 55,000 blocks.  *See also:* [pixel](#pixel), [ray](#ray).  *Lesson:* [L16](../trackL-gamesAndGraphics/L16_milocraft/README.md).
+
+### stub
+A dull stand-in for a part of a program that isn't finished yet. It gives back something simple, so that everything around it can already run and be tried out.
+
+*Example:* a function `ground_height` that always answers 8, until somebody writes the real hills.  *See also:* [function](#function), [skeleton](#skeleton).  *Lesson:* [L16](../trackL-gamesAndGraphics/L16_milocraft/README.md).
+
 ## How this course works
 
 ### lesson
